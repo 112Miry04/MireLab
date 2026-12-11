@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🚀 MireLab</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#8B5CF6; --purple-dark:#6D28D9;
+    --pink:#EC4899; --pink-dark:#BE185D;
+    --teal:#14B8A6; --yellow:#FACC15;
+    --orange:#FB923C; --coral:#F87171;
+    --blue:#38BDF8;
+    --bg:#FEF6FF; --bg2:#F0F9FF;
+    --ink:#1F2937; --muted:#6B7280;
+    --card:#ffffff;
+    --line:#E9D5FF;
+    --radius:22px;
+    --shadow-pink:0 12px 32px rgba(236,72,153,.25);
+    --shadow-purple:0 12px 32px rgba(139,92,246,.25);
+    --shadow-teal:0 12px 32px rgba(20,184,166,.25);
+    --font-title:'Baloo 2', cursive;
+    --font-body:'Nunito', sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:var(--font-body);background:
+      radial-gradient(circle at 15% 15%, rgba(236,72,153,.08) 0%, transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(56,189,248,.10) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(20,184,166,.08) 0%, transparent 45%),
+      linear-gradient(135deg,#FEF6FF 0%,#F0F9FF 100%);
+    color:var(--ink);overflow-x:hidden;
+    background-attachment:fixed;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;transition:.2s;font-weight:700}
+  button:active{transform:scale(.95)}
+  h1,h2,h3,h4{font-family:var(--font-title);margin:0;letter-spacing:.3px}
+
+  .btn{padding:12px 22px;border-radius:18px;font-weight:700;font-size:15px;position:relative;overflow:hidden}
+  .btn::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(255,255,255,.4);pointer-events:none}
+  .btn-primary{background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;box-shadow:var(--shadow-pink)}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 40px rgba(236,72,153,.45)}
+  .btn-soft{background:linear-gradient(135deg,#E9D5FF,#DBEAFE);color:var(--purple-dark)}
+  .btn-soft:hover{transform:translateY(-2px);box-shadow:var(--shadow-purple)}
+  .btn-ghost{background:transparent;color:var(--muted);border:2px solid var(--line)}
+  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:var(--purple)}
+  .btn-danger{background:linear-gradient(135deg,#F87171,#EC4899);color:#fff;box-shadow:0 8px 24px rgba(248,113,113,.35)}
+  .icon-btn{
+    padding:9px 12px;background:#fff;border:2px solid var(--line);border-radius:14px;
+    font-size:16px;color:var(--ink);box-shadow:0 4px 12px rgba(139,92,246,.08);
+  }
+  .icon-btn:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:var(--shadow-purple)}
+
+  /* ===== HOME ===== */
+  #home{max-width:1200px;margin:0 auto;padding:32px 20px 80px}
+  .logo-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-emoji{font-size:52px;filter:drop-shadow(0 6px 12px rgba(236,72,153,.35));animation:float 3s ease-in-out infinite}
+  .logo-text{font-size:42px;font-weight:800;background:linear-gradient(135deg,#EC4899,#8B5CF6,#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+  .logo-sub{font-size:14px;color:var(--muted);font-family:var(--font-body);font-weight:600;margin-top:-4px}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EC4899 0%,#8B5CF6 50%,#38BDF8 100%);
+    color:#fff;border-radius:32px;padding:48px 40px;margin-bottom:40px;
+    box-shadow:0 24px 60px rgba(139,92,246,.4);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:-50%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.25) 0%, transparent 25%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,.20) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.10) 0%, transparent 40%);
+    animation:rotate 20s linear infinite;
+  }
+  @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .hero-content{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .hero h1{font-size:52px;line-height:1.1;margin-bottom:12px;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+  .hero p{font-size:18px;opacity:.95;max-width:560px;line-height:1.6;font-weight:600}
+  .hero-emojis{font-size:80px;letter-spacing:-10px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
+  .hero .btn-primary{background:#fff;color:var(--purple-dark);box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:17px;padding:16px 32px}
+  .hero .btn-primary:hover{box-shadow:0 20px 44px rgba(0,0,0,.35)}
+
+  .section-title{
+    font-size:28px;margin:32px 0 20px;display:flex;align-items:center;gap:10px;
+  }
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .proj-card{
+    background:#fff;border-radius:24px;padding:22px;border:3px solid transparent;
+    display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
+    transition:.25s;box-shadow:0 8px 24px rgba(139,92,246,.10);
+  }
+  .proj-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,#EC4899,#8B5CF6,#38BDF8);
+  }
+  .proj-card:nth-child(6n+1)::before{background:linear-gradient(90deg,#EC4899,#F87171)}
+  .proj-card:nth-child(6n+2)::before{background:linear-gradient(90deg,#8B5CF6,#38BDF8)}
+  .proj-card:nth-child(6n+3)::before{background:linear-gradient(90deg,#14B8A6,#38BDF8)}
+  .proj-card:nth-child(6n+4)::before{background:linear-gradient(90deg,#FACC15,#FB923C)}
+  .proj-card:nth-child(6n+5)::before{background:linear-gradient(90deg,#F87171,#EC4899)}
+  .proj-card:nth-child(6n)::before{background:linear-gradient(90deg,#38BDF8,#14B8A6)}
+  .proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(139,92,246,.22);border-color:var(--purple)}
+  .proj-card h3{margin:4px 0 0;font-size:19px;display:flex;align-items:center;gap:8px}
+  .proj-card small{color:var(--muted);font-size:13px}
+  .proj-emoji{font-size:26px}
+  .proj-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .proj-actions button{padding:7px 12px;font-size:12px;border-radius:12px;font-weight:700}
+
+  .empty{
+    color:var(--muted);padding:50px 30px;text-align:center;background:#fff;
+    border-radius:24px;border:3px dashed var(--line);font-size:17px;
+  }
+  .empty-emoji{font-size:64px;display:block;margin-bottom:12px}
+
+  .import-row{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ===== EDITOR ===== */
+  #editor{display:none;height:100vh;flex-direction:column;overflow:hidden;background:var(--bg)}
+  .topbar{
+    display:flex;align-items:center;gap:12px;padding:12px 20px;
+    background:linear-gradient(135deg,#fff,#FAF5FF);border-bottom:3px solid var(--line);
+    flex-wrap:wrap;box-shadow:0 4px 16px rgba(139,92,246,.06);
+  }
+  .topbar input{
+    font-size:17px;font-weight:700;border:2px solid transparent;border-radius:14px;
+    padding:10px 14px;background:rgba(139,92,246,.05);color:var(--ink);min-width:200px;
+    font-family:var(--font-title);
+  }
+  .topbar input:focus{outline:none;border-color:var(--purple);background:#fff}
+  .save-status{
+    font-size:13px;color:var(--muted);min-width:100px;font-weight:700;
+    padding:6px 12px;border-radius:12px;background:rgba(107,114,128,.08);
+  }
+  .save-status.saved{color:#059669;background:rgba(20,184,166,.12)}
+  .spacer{flex:1}
+
+  .tabs{
+    display:flex;gap:8px;padding:12px 20px 0;background:#fff;
+    border-bottom:3px solid var(--line);overflow-x:auto;flex-shrink:0;
+  }
+  .tab{
+    padding:14px 24px;border-radius:18px 18px 0 0;font-weight:800;font-size:15px;
+    color:var(--muted);background:transparent;white-space:nowrap;font-family:var(--font-title);
+    border:3px solid transparent;border-bottom:none;position:relative;
+  }
+  .tab:hover{color:var(--purple);background:rgba(139,92,246,.06)}
+  .tab.active{
+    background:linear-gradient(180deg,#FEF6FF,#fff);color:var(--purple-dark);
+    border-color:var(--line);border-bottom-color:#fff;margin-bottom:-3px;
+    box-shadow:0 -4px 12px rgba(139,92,246,.10);
+  }
+  .workspace{flex:1;display:none;overflow:hidden;position:relative}
+  .workspace.active{display:flex}
+
+  /* Sidebar */
+  .sidebar{
+    width:230px;background:linear-gradient(180deg,#fff,#FAF5FF);
+    border-right:3px solid var(--line);padding:18px;
+    display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex-shrink:0;
+  }
+  .sidebar h4{
+    margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--purple-dark);font-family:var(--font-title);font-weight:800;
+  }
+  .add-node{
+    display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;
+    font-weight:700;text-align:left;width:100%;background:#fff;
+    color:var(--ink);border:2px solid var(--line);font-size:14px;font-family:var(--font-title);
+  }
+  .add-node:hover{
+    transform:translateY(-2px) scale(1.02);border-color:var(--purple);
+    box-shadow:0 8px 20px rgba(139,92,246,.18);background:linear-gradient(135deg,#FEF6FF,#F0F9FF);
+  }
+  .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+  .sidebar .tip{
+    font-size:11px;color:var(--muted);line-height:1.7;margin-top:auto;
+    border-top:2px dashed var(--line);padding-top:14px;
+  }
+  .sidebar .tip b{color:var(--purple-dark)}
+
+  /* Canvas */
+  .canvas-wrap{
+    flex:1;position:relative;overflow:hidden;min-width:0;
+    background:
+      radial-gradient(circle, rgba(139,92,246,.10) 1.2px, transparent 1.2px) 0 0/26px 26px,
+      linear-gradient(135deg,#FEF6FF,#F0F9FF);
+  }
+  svg#treeCanvas{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+  svg#treeCanvas.dragging{cursor:grabbing}
+
+  .toolbar-float{
+    position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;
+    background:#fff;padding:10px;border-radius:20px;
+    box-shadow:0 12px 32px rgba(139,92,246,.20);border:3px solid var(--line);z-index:10;
+  }
+  .toolbar-float button{
+    width:44px;height:44px;font-size:20px;background:#fff;border:2px solid var(--line);
+    border-radius:14px;font-weight:800;color:var(--purple-dark);
+  }
+  .toolbar-float button:hover{background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;border-color:transparent;transform:scale(1.08)}
+
+  /* Node styles */
+  .node-box{cursor:pointer}
+  .node-rect{stroke-width:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08))}
+  .node-title{font-weight:800;font-size:11px;text-anchor:middle;pointer-events:none;letter-spacing:.8px;font-family:var(--font-title)}
+  .node-sub{font-size:12px;text-anchor:middle;pointer-events:none;fill:#444;font-weight:700}
+  .node-emoji{font-size:20px;pointer-events:none}
+  .node-hint{font-size:10px;text-anchor:middle;pointer-events:none;fill:#888;font-weight:700}
+  .edge{stroke:#C4B5FD;stroke-width:3;fill:none;marker-end:url(#arrow);cursor:pointer;transition:.15s}
+  .edge:hover{stroke:var(--pink);stroke-width:4}
+  .edge.selected{stroke:var(--coral);stroke-width:5}
+  .edge-label{font-size:11px;fill:var(--purple-dark);font-weight:800;pointer-events:none;font-family:var(--font-title)}
+  .port{fill:#fff;stroke-width:3;cursor:crosshair;transition:.15s}
+  .port:hover{fill:var(--yellow);transform:scale(1.3)}
+  .node-sel .node-rect{stroke:var(--yellow)!important;stroke-width:5!important;filter:drop-shadow(0 0 16px rgba(250,204,21,.7))}
+
+  /* Props panel */
+  #propsPanel{
+    display:none;position:absolute;right:0;top:0;bottom:0;width:340px;
+    background:linear-gradient(180deg,#fff,#FAF5FF);
+    border-left:3px solid var(--line);box-shadow:-12px 0 32px rgba(139,92,246,.15);
+    z-index:30;padding:22px;overflow-y:auto;flex-direction:column;gap:16px;
+  }
+  #propsPanel.open{display:flex}
+  #propsPanel h3{font-family:var(--font-title);font-size:18px;color:var(--purple-dark)}
+
+  .field{margin-bottom:14px}
+  .field label{
+    display:block;font-size:13px;font-weight:800;margin-bottom:8px;
+    color:var(--purple-dark);font-family:var(--font-title);letter-spacing:.3px;
+  }
+  .field input,.field textarea,.field select{
+    width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;
+    font-family:var(--font-body);font-size:14px;color:var(--ink);
+    background:#fff;transition:.15s;font-weight:600;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+  .field textarea{min-height:80px;resize:vertical}
+  .answers-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+  .answers-row input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600}
+  .answers-row input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+  .answers-row .icon-btn{
+    background:linear-gradient(135deg,#FECACA,#FCA5A5);border-color:#F87171;color:#991B1B;padding:8px 11px;border-radius:12px;
+  }
+
+  /* Scratch preview */
+  .pane-scroll{flex:1;overflow:auto;padding:32px}
+  .scratch-canvas{
+    background:#fff;border-radius:24px;padding:28px;
+    box-shadow:0 12px 32px rgba(139,92,246,.15);max-width:860px;margin:0 auto;
+    border:3px solid var(--line);
+  }
+  .sb3-block{
+    border-radius:12px;padding:12px 16px;font-family:"Courier New",monospace;font-size:13px;color:#fff;
+    box-shadow:0 4px 0 rgba(0,0,0,.20), 0 8px 16px rgba(0,0,0,.10);margin:5px 0;
+    display:inline-block;white-space:pre-wrap;font-weight:700;letter-spacing:.2px;
+  }
+  .sb3-stack{display:flex;flex-direction:column;gap:3px}
+  .sb3-nest{
+    margin-left:28px;border-left:4px dashed #DDD6FE;padding-left:16px;
+    display:flex;flex-direction:column;gap:3px;margin-top:6px;
+  }
+
+  /* Test chat */
+  .test-chat{max-width:720px;margin:0 auto}
+  .chat-msg{
+    padding:16px 22px;border-radius:22px;margin-bottom:12px;max-width:80%;
+    animation:fade .3s ease-out;word-wrap:break-word;font-size:15px;font-weight:600;
+  }
+  .chat-bot{
+    background:#fff;box-shadow:0 8px 24px rgba(139,92,246,.12);
+    border-top-left-radius:6px;border:3px solid var(--line);
+  }
+  .chat-user{
+    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;
+    margin-left:auto;border-top-right-radius:6px;
+    box-shadow:0 8px 24px rgba(236,72,153,.30);
+  }
+  .test-options{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px}
+  .opt-btn{
+    background:#fff;border:3px solid var(--purple);color:var(--purple-dark);
+    padding:14px 22px;font-weight:800;border-radius:18px;font-family:var(--font-title);font-size:15px;
+    box-shadow:0 6px 16px rgba(139,92,246,.15);
+  }
+  .opt-btn:hover{
+    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;
+    border-color:transparent;transform:translateY(-3px) scale(1.03);
+    box-shadow:0 12px 28px rgba(236,72,153,.40);
+  }
+  .result-card{
+    background:linear-gradient(135deg,#14B8A6,#38BDF8);color:#fff;padding:36px;
+    border-radius:26px;text-align:center;font-size:24px;font-weight:800;
+    box-shadow:0 20px 48px rgba(20,184,166,.40);margin:20px 0;font-family:var(--font-title);
+    animation:pop .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .progress{height:10px;background:#E9D5FF;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .progress > div{height:100%;background:linear-gradient(90deg,#EC4899,#8B5CF6,#38BDF8);transition:width .4s;border-radius:99px}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(140%);
+    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;padding:16px 26px;
+    border-radius:18px;box-shadow:0 12px 40px rgba(236,72,153,.40);
+    transition:.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);z-index:100;max-width:90vw;
+    font-weight:800;font-size:15px;font-family:var(--font-title);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.error{background:linear-gradient(135deg,#F87171,#EC4899)}
+  .toast.ok{background:linear-gradient(135deg,#14B8A6,#38BDF8)}
+
+  .validation-list{
+    font-size:14px;color:var(--muted);padding:16px 22px;background:#fff;
+    border-radius:18px;margin:0 20px 10px;line-height:1.8;border:3px solid var(--line);
+    font-weight:600;
+  }
+  .validation-list strong{color:var(--ink);font-family:var(--font-title)}
+
+  @media(max-width:820px){
+    .hero h1{font-size:36px}
+    .logo-text{font-size:32px}
+    .sidebar{width:170px;padding:12px}
+    .add-node{padding:10px;font-size:12px}
+    .topbar .save-status{display:none}
+    #propsPanel{width:100%;max-width:360px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div id="home">
+  <div class="logo-bar">
+    <div class="logo">
+      <span class="logo-emoji">🚀</span>
+      <div>
+        <div class="logo-text">MireLab</div>
+        <div class="logo-sub">Crea, decide y programa</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div>
+        <h1>¡Crea tu chatbot<br>de decisiones! 🎮</h1>
+        <p>Diseña árboles de decisiones visualmente y conviértelos en código Scratch. ¡Aprende a programar jugando!</p>
+        <br>
+        <button class="btn btn-primary" id="btnNew">✨ + Crear nuevo árbol</button>
+      </div>
+      <div class="hero-emojis">🌳🎯</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">🎮 Mis proyectos</h2>
+  <div id="projectsGrid" class="projects-grid"></div>
+  <div class="import-row">
+    <label class="btn btn-soft" style="display:inline-block;cursor:pointer">📥 Importar proyecto
+      <input type="file" id="importInput" accept=".json,.decisionlab" style="display:none">
+    </label>
+  </div>
+</div>
+
+<!-- ============ EDITOR ============ -->
+<div id="editor">
+  <div class="topbar">
+    <button class="icon-btn" id="btnHome" title="Volver">🏠</button>
+    <input id="projectName" placeholder="Mi proyecto" />
+    <span class="save-status" id="saveStatus">Sin cambios</span>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btnUndo" title="Deshacer (Ctrl+Z)">↶</button>
+    <button class="icon-btn" id="btnRedo" title="Rehacer (Ctrl+Y)">↷</button>
+    <button class="btn btn-soft" id="btnValidate">✔ Validar</button>
+    <button class="btn btn-soft" id="btnSave">💾 Guardar</button>
+    <div style="position:relative">
+      <button class="btn btn-primary" id="btnExportMenu">⬇ Exportar</button>
+      <div id="exportMenu" style="display:none;position:absolute;right:0;top:110%;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(139,92,246,.20);padding:8px;z-index:20;min-width:260px">
+        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="json">💾 Proyecto (.json)</button>
+        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="png">🖼 Árbol (.png)</button>
+        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="pdf">📄 Árbol (.pdf)</button>
+        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="txt">🧩 Lógica (.txt)</button>
+        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none" data-exp="sb3">🐱 Proyecto Scratch (.sb3)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="tree">🌳 Mi árbol</button>
+    <button class="tab" data-tab="scratch">🧩 Código Scratch</button>
+    <button class="tab" data-tab="test">▶️ Probar mi árbol</button>
+  </div>
+
+  <div class="workspace active" data-ws="tree">
+    <aside class="sidebar">
+      <h4>⚡ Insertar nodo</h4>
+      <button class="add-node" data-add="start"><span class="dot" style="background:#14B8A6"></span>🟢 Inicio</button>
+      <button class="add-node" data-add="question"><span class="dot" style="background:#8B5CF6"></span>🟣 Pregunta</button>
+      <button class="add-node" data-add="condition"><span class="dot" style="background:#FACC15"></span>🟡 Condición</button>
+      <button class="add-node" data-add="result"><span class="dot" style="background:#F87171"></span>🔴 Resultado</button>
+      <h4 style="margin-top:14px">🛠 Acciones</h4>
+      <button class="add-node" id="btnAutoLayout"><span>🪄</span>Auto-organizar</button>
+      <button class="add-node" id="btnDeleteSel" style="color:var(--coral)"><span>🗑</span>Eliminar</button>
+      <p class="tip">
+        <b>Clic</b> → seleccionar<br>
+        <b>Clic de nuevo</b> → editar<br>
+        <b>Arrastrar</b> → mover nodo<br>
+        <b>Círculo inferior</b> → conectar<br>
+        <b>Delete</b> → eliminar
+      </p>
+    </aside>
+    <div class="canvas-wrap" id="canvasWrap">
+      <svg id="treeCanvas"></svg>
+      <div class="toolbar-float">
+        <button id="zoomIn" title="Acercar">＋</button>
+        <button id="zoomOut" title="Alejar">－</button>
+        <button id="zoomReset" title="Restablecer">⌖</button>
+      </div>
+
+      <div id="propsPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="propsTitle">✏ Editar nodo</h3>
+          <button class="icon-btn" id="propsClose">✕</button>
+        </div>
+        <div class="field" style="margin:0">
+          <label>Texto</label>
+          <textarea id="propsText" placeholder="Escribe el texto…"></textarea>
+        </div>
+        <div id="propsAnswersWrap" style="display:none">
+          <div class="field" style="margin:0">
+            <label>Respuestas</label>
+            <div id="propsAnswers"></div>
+            <button class="btn btn-soft" id="propsAddAns" style="margin-top:8px;font-size:13px;padding:10px 14px;width:100%">+ Añadir respuesta</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:auto">
+          <button class="btn btn-primary" id="propsSave">💾 Guardar cambios</button>
+          <button class="btn btn-danger" id="propsDelete">🗑 Eliminar nodo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace" data-ws="scratch">
+    <div class="pane-scroll">
+      <div class="scratch-canvas" id="scratchCanvas"></div>
+      <p style="text-align:center;color:var(--muted);font-size:14px;margin-top:20px;font-weight:600">
+        🐱 Para abrir en Scratch: descarga el archivo <b>.sb3</b> con el botón Exportar, entra a scratch.mit.edu → Crear → Archivo → Cargar desde tu computadora.
+      </p>
+    </div>
+  </div>
+
+  <div class="workspace" data-ws="test">
+    <div class="pane-scroll">
+      <div class="test-chat" id="testChat"></div>
+    </div>
+  </div>
+
+  <div class="validation-list" id="validationList" style="display:none"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const COLORS = {
+  start:{fill:'#D1FAE5',stroke:'#14B8A6',title:'#065F46',emoji:'🟢'},
+  question:{fill:'#EDE9FE',stroke:'#8B5CF6',title:'#5B21B6',emoji:'🟣'},
+  condition:{fill:'#FEF3C7',stroke:'#FACC15',title:'#92400E',emoji:'🟡'},
+  result:{fill:'#FEE2E2',stroke:'#F87171',title:'#991B1B',emoji:'🔴'}
+};
+
+function newTree(){
+  return {
+    nodes:[
+      {id:'start', type:'start', text:'Inicio', x:60, y:220, answers:[]},
+      {id:'q1', type:'question', text:'¿Qué género de película prefieres?',
+       x:340, y:220, answers:[
+         {id:'a1', text:'Animación', to:null},
+         {id:'a2', text:'Acción', to:null},
+         {id:'a3', text:'Comedia', to:null}
+       ]}
+    ],
+    connections:[]
+  };
+}
+
+let state = {
+  projectId:null,
+  name:'Mi proyecto',
+  tree:newTree(),
+  selected:{node:null,edge:null},
+  view:{x:0,y:0,scale:1},
+  history:[],
+  historyIdx:-1,
+  currentTab:'tree',
+  testSession:null,
+  propsNodeId:null
+};
+
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SVG_NS_STR = 'http://www.w3.org/2000/svg';
+
+/* =====================================================================
+   PERSISTENCE
+   ===================================================================== */
+const LS_KEY = 'mirelab_projects_v1';
+function loadProjects(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || []; }catch{ return []; }
+}
+function persistProjects(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+function saveProject(silent){
+  const list = loadProjects();
+  const idx = list.findIndex(p=>p.id===state.projectId);
+  const proj = {
+    id: state.projectId,
+    name: state.name,
+    tree: JSON.parse(JSON.stringify(state.tree)),
+    modified: Date.now()
+  };
+  if(idx>=0) list[idx]=proj; else list.unshift(proj);
+  persistProjects(list);
+  if(!silent) setSaveStatus('Guardado ✔', true);
+  if(!silent) toast('¡Proyecto guardado! 💾','ok');
+}
+function setSaveStatus(txt, saved){
+  const el = $('#saveStatus');
+  el.textContent = txt;
+  el.classList.toggle('saved', !!saved);
+}
+
+/* =====================================================================
+   HISTORY
+   ===================================================================== */
+function snapshot(){
+  const s = JSON.stringify(state.tree);
+  if(state.history[state.historyIdx] === s) return;
+  state.history = state.history.slice(0, state.historyIdx+1);
+  state.history.push(s);
+  state.historyIdx = state.history.length-1;
+  setSaveStatus('Cambios sin guardar');
+}
+function undo(){ if(state.historyIdx>0){ state.historyIdx--; applyHistory(); toast('Deshecho ↶'); } }
+function redo(){ if(state.historyIdx<state.history.length-1){ state.historyIdx++; applyHistory(); toast('Rehecho ↷'); } }
+function applyHistory(){
+  state.tree = JSON.parse(state.history[state.historyIdx]);
+  state.selected={node:null,edge:null};
+  closeProps();
+  renderAll();
+}
+
+/* =====================================================================
+   NODE HELPERS
+   ===================================================================== */
+function nodeById(id){ return state.tree.nodes.find(n=>n.id===id); }
+function uid(p){ return p+'_'+Math.random().toString(36).slice(2,8); }
+
+function removeNode(id){
+  state.tree.nodes = state.tree.nodes.filter(n=>n.id!==id);
+  state.tree.connections = state.tree.connections.filter(c=>c.from!==id && c.to!==id);
+  state.tree.nodes.forEach(n=>{
+    (n.answers||[]).forEach(a=>{ if(a.to===id) a.to=null; });
+  });
+  if(state.selected.node===id) state.selected.node=null;
+}
+
+/* =====================================================================
+   TREE CANVAS
+   ===================================================================== */
+const NODE_W = 200, NODE_H = 120;
+const svg = $('#treeCanvas');
+
+let pressInfo = null;
+let dragCtx = null;
+let connectCtx = null;
+let mousePos = {x:0,y:0};
+
+function renderTree(){
+  const wrap = $('#canvasWrap');
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.innerHTML = '';
+
+  const defs = document.createElementNS(SVG_NS,'defs');
+  defs.innerHTML = `<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#C4B5FD"/></marker>`;
+  svg.appendChild(defs);
+
+  const g = document.createElementNS(SVG_NS,'g');
+  const v = state.view;
+  g.setAttribute('transform', `translate(${v.x},${v.y}) scale(${v.scale})`);
+  svg.appendChild(g);
+
+  const edgeGroup = document.createElementNS(SVG_NS,'g');
+  g.appendChild(edgeGroup);
+  state.tree.connections.forEach(conn=>{
+    const from = nodeById(conn.from), to = nodeById(conn.to);
+    if(!from||!to) return;
+    const p1 = outPort(from, conn.answerId);
+    const p2 = { x: to.x + NODE_W/2, y: to.y };
+    const path = document.createElementNS(SVG_NS,'path');
+    const mx = (p1.x+p2.x)/2;
+    path.setAttribute('d', `M${p1.x},${p1.y} C${mx},${p1.y} ${mx},${p2.y} ${p2.x},${p2.y}`);
+    path.setAttribute('class','edge'+(state.selected.edge===conn.id?' selected':''));
+    path.addEventListener('click', e=>{
+      e.stopPropagation();
+      state.selected={node:null,edge:conn.id};
+      closeProps();
+      renderTree();
+    });
+    edgeGroup.appendChild(path);
+
+    const ans = (from.answers||[]).find(a=>a.id===conn.answerId);
+    if(ans){
+      const t = document.createElementNS(SVG_NS,'text');
+      t.setAttribute('x', mx); t.setAttribute('y', (p1.y+p2.y)/2 - 8);
+      t.setAttribute('text-anchor','middle');
+      t.setAttribute('class','edge-label');
+      t.textContent = ans.text;
+      edgeGroup.appendChild(t);
+    }
+  });
+
+  state.tree.nodes.forEach(node=>{
+    const nodeG = document.createElementNS(SVG_NS,'g');
+    nodeG.setAttribute('class','node-box'+(state.selected.node===node.id?' node-sel':''));
+    nodeG.setAttribute('transform', `translate(${node.x},${node.y})`);
+
+    const c = COLORS[node.type] || COLORS.question;
+    const rect = document.createElementNS(SVG_NS,'rect');
+    rect.setAttribute('width',NODE_W); rect.setAttribute('height',NODE_H);
+    rect.setAttribute('class','node-rect');
+    rect.setAttribute('fill',c.fill); rect.setAttribute('stroke',c.stroke);
+    rect.setAttribute('rx',18);
+    nodeG.appendChild(rect);
+
+    const emoji = document.createElementNS(SVG_NS,'text');
+    emoji.setAttribute('x',16); emoji.setAttribute('y',30);
+    emoji.setAttribute('class','node-emoji');
+    emoji.textContent = c.emoji;
+    nodeG.appendChild(emoji);
+
+    const title = document.createElementNS(SVG_NS,'text');
+    title.setAttribute('x',NODE_W/2 + 8); title.setAttribute('y',26);
+    title.setAttribute('class','node-title');
+    title.setAttribute('fill',c.title);
+    title.textContent = {start:'INICIO',question:'PREGUNTA',condition:'CONDICIÓN',result:'RESULTADO'}[node.type];
+    nodeG.appendChild(title);
+
+    const sub = document.createElementNS(SVG_NS,'text');
+    sub.setAttribute('x',NODE_W/2); sub.setAttribute('y',56);
+    sub.setAttribute('class','node-sub');
+    wrapSVGText(sub, node.text||'', 26, 14, 3);
+    nodeG.appendChild(sub);
+
+    if(state.selected.node === node.id){
+      const hint = document.createElementNS(SVG_NS,'text');
+      hint.setAttribute('x',NODE_W/2); hint.setAttribute('y',NODE_H-10);
+      hint.setAttribute('class','node-hint');
+      hint.textContent = '👆 clic de nuevo para editar';
+      nodeG.appendChild(hint);
+    }
+
+    if(node.type==='question' || node.type==='condition'){
+      const answers = node.answers||[];
+      const n = answers.length;
+      answers.forEach((ans,i)=>{
+        const px = (NODE_W/(n+1))*(i+1);
+        const port = document.createElementNS(SVG_NS,'circle');
+        port.setAttribute('cx',px); port.setAttribute('cy',NODE_H);
+        port.setAttribute('r',9);
+        port.setAttribute('class','port');
+        port.setAttribute('stroke', c.stroke);
+        port.addEventListener('mousedown', e=>{ e.stopPropagation(); startConnect(node.id, ans.id); });
+        nodeG.appendChild(port);
+
+        const lbl = document.createElementNS(SVG_NS,'text');
+        lbl.setAttribute('x',px); lbl.setAttribute('y',NODE_H+24);
+        lbl.setAttribute('text-anchor','middle');
+        lbl.setAttribute('font-size','10');
+        lbl.setAttribute('font-weight','800');
+        lbl.setAttribute('fill','#666');
+        lbl.setAttribute('pointer-events','none');
+        lbl.textContent = truncate(ans.text, 12);
+        nodeG.appendChild(lbl);
+      });
+    } else if(node.type==='start'){
+      const port = document.createElementNS(SVG_NS,'circle');
+      port.setAttribute('cx',NODE_W/2); port.setAttribute('cy',NODE_H);
+      port.setAttribute('r',9); port.setAttribute('class','port');
+      port.setAttribute('stroke', c.stroke);
+      port.addEventListener('mousedown', e=>{ e.stopPropagation(); startConnect(node.id, null); });
+      nodeG.appendChild(port);
+    }
+
+    if(state.selected.node === node.id){
+      const editBtn = document.createElementNS(SVG_NS,'g');
+      editBtn.setAttribute('transform', `translate(${NODE_W-36},8)`);
+      editBtn.style.cursor = 'pointer';
+      editBtn.innerHTML = `
+        <circle cx="12" cy="12" r="12" fill="#fff" stroke="${c.stroke}" stroke-width="3"/>
+        <text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="${c.stroke}">✏</text>`;
+      editBtn.addEventListener('mousedown', e=>e.stopPropagation());
+      editBtn.addEventListener('click', e=>{ e.stopPropagation(); openProps(node.id); });
+      nodeG.appendChild(editBtn);
+    }
+
+    if(state.selected.node === node.id && node.type !== 'start'){
+      const delBtn = document.createElementNS(SVG_NS,'g');
+      delBtn.setAttribute('transform', `translate(${NODE_W-36},NODE_H-32)`);
+      delBtn.style.cursor = 'pointer';
+      delBtn.innerHTML = `
+        <circle cx="12" cy="12" r="12" fill="#fff" stroke="#F87171" stroke-width="3"/>
+        <text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#F87171">✕</text>`;
+      delBtn.addEventListener('mousedown', e=>e.stopPropagation());
+      delBtn.addEventListener('click', e=>{
+        e.stopPropagation();
+        if(confirm('¿Eliminar este nodo?')){
+          removeNode(node.id);
+          closeProps();
+          snapshot();
+          renderAll();
+          toast('Nodo eliminado 🗑');
+        }
+      });
+      nodeG.appendChild(delBtn);
+    }
+
+    nodeG.addEventListener('mousedown', e=>{
+      if(e.target.classList.contains('port')) return;
+      if(e.target.closest('g[style*="cursor: pointer"]')) return;
+      e.stopPropagation();
+      if(state.selected.node === node.id){
+        openProps(node.id);
+        return;
+      }
+      state.selected = {node:node.id, edge:null};
+      pressInfo = { x:e.clientX, y:e.clientY, node, moved:false };
+      renderTree();
+    });
+
+    nodeG.addEventListener('mousemove', e=>{
+      if(!pressInfo || pressInfo.node.id !== node.id) return;
+      const dx = e.clientX - pressInfo.x;
+      const dy = e.clientY - pressInfo.y;
+      if(!pressInfo.moved && Math.hypot(dx,dy) > 6){
+        pressInfo.moved = true;
+        dragCtx = {node, start:toWorld(e), orig:{x:node.x,y:node.y}};
+        svg.classList.add('dragging');
+      }
+    });
+
+    g.appendChild(nodeG);
+  });
+
+  svg.onclick = ()=>{
+    state.selected={node:null,edge:null};
+    closeProps();
+    renderTree();
+  };
+}
+
+function wrapSVGText(el, text, maxChars, lineH, maxLines){
+  const lines = [];
+  let cur = '';
+  (text||'').split(' ').forEach(w=>{
+    if((cur+' '+w).trim().length > maxChars){ if(cur) lines.push(cur); cur = w; }
+    else cur = (cur+' '+w).trim();
+  });
+  if(cur) lines.push(cur);
+  const shown = lines.slice(0, maxLines);
+  if(lines.length > maxLines){ shown[maxLines-1] = shown[maxLines-1].slice(0,-1)+'…'; }
+  shown.forEach((l,i)=>{
+    const t = document.createElementNS(SVG_NS,'tspan');
+    t.setAttribute('x', el.getAttribute('x'));
+    t.setAttribute('dy', i===0 ? 0 : lineH);
+    t.textContent = l;
+    el.appendChild(t);
+  });
+}
+
+function truncate(t,n){ t=t||''; return t.length>n?t.slice(0,n-1)+'…':t; }
+
+function outPort(node, answerId){
+  const answers = node.answers||[];
+  if(node.type==='start') return {x:node.x+NODE_W/2, y:node.y+NODE_H};
+  const n = answers.length;
+  const i = answers.findIndex(a=>a.id===answerId);
+  const px = (NODE_W/(n+1))*((i<0?0:i)+1);
+  return {x:node.x+px, y:node.y+NODE_H};
+}
+
+function toWorld(evt){
+  const r = svg.getBoundingClientRect();
+  const v = state.view;
+  return {x:(evt.clientX-r.left-v.x)/v.scale, y:(evt.clientY-r.top-v.y)/v.scale};
+}
+
+function startConnect(nodeId, answerId){ connectCtx = {nodeId, answerId}; }
+
+svg.addEventListener('mousemove', e=>{
+  mousePos = toWorld(e);
+  if(dragCtx){
+    const d = toWorld(e);
+    dragCtx.node.x = Math.max(0, dragCtx.orig.x + (d.x - dragCtx.start.x));
+    dragCtx.node.y = Math.max(0, dragCtx.orig.y + (d.y - dragCtx.start.y));
+    renderTree();
+  }
+});
+svg.addEventListener('mouseup', e=>{
+  if(dragCtx){
+    snapshot(); dragCtx=null;
+    svg.classList.remove('dragging');
+    pressInfo=null;
+    renderAll();
+    return;
+  }
+  if(pressInfo){ pressInfo=null; }
+  if(connectCtx){
+    const target = findNodeAt(mousePos);
+    if(target && target.id !== connectCtx.nodeId){
+      const conn = {id:uid('c'), from:connectCtx.nodeId, answerId:connectCtx.answerId, to:target.id};
+      state.tree.connections = state.tree.connections.filter(c=>!(c.from===conn.from && c.answerId===conn.answerId));
+      state.tree.connections.push(conn);
+      const src = nodeById(connectCtx.nodeId);
+      const ans = (src.answers||[]).find(a=>a.id===connectCtx.answerId);
+      if(ans) ans.to = target.id;
+      snapshot();
+      toast('¡Conexión creada! 🔗','ok');
+    }
+    connectCtx=null;
+    renderAll();
+  }
+});
+
+function findNodeAt(pt){
+  for(let i=state.tree.nodes.length-1;i>=0;i--){
+    const n = state.tree.nodes[i];
+    if(pt.x>=n.x && pt.x<=n.x+NODE_W && pt.y>=n.y && pt.y<=n.y+NODE_H) return n;
+  }
+  return null;
+}
+
+$('#zoomIn').onclick = ()=>{ state.view.scale=Math.min(2, state.view.scale+0.15); renderTree(); };
+$('#zoomOut').onclick = ()=>{ state.view.scale=Math.max(0.4, state.view.scale-0.15); renderTree(); };
+$('#zoomReset').onclick = ()=>{ state.view={x:0,y:0,scale:1}; renderTree(); };
+
+/* =====================================================================
+   PANEL DE PROPIEDADES
+   ===================================================================== */
+function openProps(nodeId){
+  const node = nodeById(nodeId);
+  if(!node){ closeProps(); return; }
+  state.propsNodeId = nodeId;
+  state.selected = {node:nodeId, edge:null};
+  $('#propsPanel').classList.add('open');
+
+  $('#propsTitle').textContent =
+    node.type==='question' ? '✏ Editar pregunta' :
+    node.type==='condition' ? '✏ Editar condición' :
+    node.type==='result' ? '✏ Editar resultado' : '✏ Editar inicio';
+
+  const textEl = $('#propsText');
+  textEl.value = node.text || '';
+  textEl.oninput = ()=>{ node.text = textEl.value; renderTree(); };
+
+  const ansWrap = $('#propsAnswers');
+  const ansCont = $('#propsAnswersWrap');
+  if(node.type==='question' || node.type==='condition'){
+    ansCont.style.display = 'block';
+    ansWrap.innerHTML = '';
+    (node.answers||[]).forEach(a=>{
+      const row = document.createElement('div');
+      row.className = 'answers-row';
+      row.innerHTML = `<input value="${escapeHtml(a.text)}" /><button class="icon-btn">✕</button>`;
+      const inp = row.querySelector('input');
+      inp.addEventListener('input', e=>{ a.text = e.target.value; renderTree(); });
+      row.querySelector('button').onclick = ()=>{
+        if((node.answers||[]).length <= 2){
+          toast('Mínimo 2 respuestas 🤔','error');
+          return;
+        }
+        node.answers = node.answers.filter(x=>x.id!==a.id);
+        state.tree.connections = state.tree.connections.filter(c=>c.answerId!==a.id);
+        openProps(nodeId);
+        renderTree();
+      };
+      ansWrap.appendChild(row);
+    });
+  } else {
+    ansCont.style.display = 'none';
+  }
+  renderTree();
+}
+function closeProps(){
+  $('#propsPanel').classList.remove('open');
+  state.propsNodeId = null;
+}
+$('#propsClose').onclick = ()=>{ if(state.propsNodeId){ snapshot(); renderAll(); } closeProps(); };
+$('#propsSave').onclick = ()=>{ if(!state.propsNodeId) return; snapshot(); renderAll(); toast('¡Guardado! ✅','ok'); closeProps(); };
+$('#propsAddAns').onclick = ()=>{
+  const node = nodeById(state.propsNodeId);
+  if(!node) return;
+  node.answers = node.answers || [];
+  node.answers.push({id: uid('a'), text:'Nueva opción', to:null});
+  openProps(state.propsNodeId);
+};
+$('#propsDelete').onclick = ()=>{
+  const node = nodeById(state.propsNodeId);
+  if(!node) return;
+  if(node.type==='start'){ toast('No puedes eliminar el inicio 🚫','error'); return; }
+  if(!confirm('¿Eliminar este nodo y sus conexiones?')) return;
+  removeNode(state.propsNodeId);
+  snapshot(); closeProps(); renderAll();
+  toast('Nodo eliminado 🗑');
+};
+
+function escapeHtml(t){
+  return (t||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* =====================================================================
+   ADD NODES
+   ===================================================================== */
+$$('.add-node[data-add]').forEach(b=>{
+  b.onclick = ()=>{
+    const type = b.dataset.add;
+    if(type==='start' && state.tree.nodes.some(n=>n.type==='start')){
+      toast('Solo puede haber un inicio 🚫','error'); return;
+    }
+    const id = uid(type.slice(0,1));
+    const base = {
+      id, type,
+      text: type==='question' ? '¿Nueva pregunta?'
+          : type==='condition' ? '¿Condición verdadera?'
+          : type==='result' ? 'Resultado final'
+          : 'Inicio',
+      x: 200+Math.random()*200, y: 150+Math.random()*150,
+      answers: (type==='question'||type==='condition')
+        ? [{id:uid('a'),text:'Opción A',to:null},{id:uid('a'),text:'Opción B',to:null}]
+        : []
+    };
+    state.tree.nodes.push(base);
+    state.selected={node:id,edge:null};
+    snapshot();
+    renderAll();
+    toast('¡Nodo añadido! 🎉','ok');
+  };
+});
+
+$('#btnDeleteSel').onclick = ()=>{
+  if(state.selected.node){
+    const n = nodeById(state.selected.node);
+    if(n && n.type==='start'){ toast('No puedes eliminar el inicio 🚫','error'); return; }
+    if(!confirm('¿Eliminar este nodo?')) return;
+    removeNode(state.selected.node);
+    state.selected={node:null,edge:null};
+    closeProps(); snapshot(); renderAll();
+  } else if(state.selected.edge){
+    state.tree.connections = state.tree.connections.filter(c=>c.id!==state.selected.edge);
+    state.selected={node:null,edge:null};
+    snapshot(); renderAll();
+    toast('Conexión eliminada 🔗');
+  } else {
+    toast('Selecciona algo primero 👆','error');
+  }
+};
+
+$('#btnAutoLayout').onclick = ()=>{ autoLayout(); snapshot(); renderAll(); toast('¡Organizado! 🪄','ok'); };
+
+function autoLayout(){
+  const start = state.tree.nodes.find(n=>n.type==='start');
+  if(!start) return;
+  const levels = new Map();
+  const visited = new Set();
+  const queue = [{id:start.id, depth:0}];
+  while(queue.length){
+    const {id,depth} = queue.shift();
+    if(visited.has(id)) continue;
+    visited.add(id);
+    if(!levels.has(depth)) levels.set(depth,[]);
+    levels.get(depth).push(id);
+    state.tree.connections.filter(c=>c.from===id).forEach(c=>queue.push({id:c.to, depth:depth+1}));
+  }
+  state.tree.nodes.forEach(n=>{
+    if(!visited.has(n.id)){
+      if(!levels.has(99)) levels.set(99,[]);
+      levels.get(99).push(n.id);
+    }
+  });
+
+  const colGap = NODE_W + 80, rowGap = NODE_H + 70;
+  levels.forEach((ids,depth)=>{
+    ids.forEach((id,i)=>{
+      const n = nodeById(id); if(!n) return;
+      n.x = 60 + depth*colGap;
+      n.y = 100 + i*rowGap;
+    });
+  });
+}
+
+/* =====================================================================
+   SCRATCH CODE (vista previa)
+   ===================================================================== */
+function renderScratch(){
+  const canvas = $('#scratchCanvas');
+  const start = state.tree.nodes.find(n=>n.type==='start');
+  if(!start){
+    canvas.innerHTML='<div class="empty"><span class="empty-emoji">🌱</span>Agrega un nodo inicial para generar el código.</div>';
+    return;
+  }
+
+  function buildFromNode(node, visited){
+    if(!node) return scratchBlock('(sin conectar)', '#bbb');
+    if(visited.has(node.id)) return scratchBlock('(ciclo detectado) ⚠', '#F87171');
+    const v = new Set(visited); v.add(node.id);
+
+    if(node.type==='result'){
+      return scratchBlock(`decir "${node.text || '(vacío)'}"`, '#9966FF')
+        + scratchBlock('detener este script 🛑', '#F87171');
+    }
+
+    if(node.type==='question'){
+      const answers = (node.answers || []);
+      const menuTxt = node.text + '\n' +
+        answers.map((a,i) => `${i+1}) ${a.text}`).join('\n') +
+        '\n\nEscribe el número:';
+      let html = scratchBlock(`preguntar "${menuTxt}" y esperar`, '#4C97FF');
+      if(answers.length === 0) return html;
+      answers.forEach((a,i)=>{
+        const conn = state.tree.connections.find(c=>c.from===node.id && c.answerId===a.id);
+        const branchLabel = `<div style="font-size:12px;color:#8B5CF6;margin-bottom:6px;font-weight:800">si respuesta = "${i+1}" (${escapeHtml(a.text)}):</div>`;
+        if(!conn){
+          html += `<div class="sb3-nest">${branchLabel}<div class="sb3-block" style="background:#bbb">(sin conectar)</div></div>`;
+          return;
+        }
+        html += `<div class="sb3-nest">${branchLabel}${buildFromNode(nodeById(conn.to), v)}</div>`;
+      });
+      return html;
+    }
+
+    if(node.type==='condition'){
+      let html = scratchBlock(`si ${node.text || '(condición)'} entonces`, '#F59E0B');
+      const conns = state.tree.connections.filter(c=>c.from===node.id);
+      if(conns.length === 0) return html;
+      conns.forEach((c,i)=>{
+        const label = `<div style="font-size:12px;color:#8B5CF6;margin-bottom:6px;font-weight:800">${i===0?'✔ verdadero':'✖ falso'}:</div>`;
+        html += `<div class="sb3-nest">${label}${buildFromNode(nodeById(c.to), v)}</div>`;
+      });
+      return html;
+    }
+    return '';
+  }
+
+  function buildFromStart(startNode){
+    const conns = state.tree.connections.filter(c=>c.from===startNode.id);
+    if(conns.length === 0){
+      return `<div class="sb3-nest"><div style="font-size:14px;color:#F87171;font-weight:800">
+        ⚠ Conecta el nodo INICIO a una pregunta para generar el código.
+      </div></div>`;
+    }
+    let html = '';
+    conns.forEach(c=>{
+      html += buildFromNode(nodeById(c.to), new Set([startNode.id]));
+    });
+    return html;
+  }
+
+  canvas.innerHTML = `<div class="sb3-stack">
+    <div class="sb3-block" style="background:linear-gradient(135deg,#F59E0B,#D97706);border-radius:18px 18px 10px 10px;font-weight:800;font-size:14px">
+      ⚑ al presionar bandera verde
+    </div>
+    ${buildFromStart(start)}
+  </div>`;
+}
+
+function scratchBlock(text, color){
+  return `<div class="sb3-block" style="background:${color}">${escapeHtml(text).replace(/\n/g,'<br>')}</div>`;
+}
+
+/* =====================================================================
+   TEST MODE
+   ===================================================================== */
+function startTest(){
+  const start = state.tree.nodes.find(n=>n.type==='start');
+  if(!start){
+    $('#testChat').innerHTML='<div class="empty"><span class="empty-emoji">🌱</span>Agrega un nodo inicial.</div>';
+    return;
+  }
+  const first = state.tree.connections.find(c=>c.from===start.id);
+  state.testSession = {
+    history:[], current: first ? nodeById(first.to) : null,
+    done: false, result: ''
+  };
+  renderTest();
+}
+
+function renderTest(){
+  const s = state.testSession;
+  const chat = $('#testChat');
+  if(!s){ startTest(); return; }
+  chat.innerHTML='';
+
+  s.history.forEach(h=>{
+    const q = document.createElement('div');
+    q.className='chat-msg chat-bot';
+    q.innerHTML = `<b>🤖</b> ${escapeHtml(h.q)}`;
+    chat.appendChild(q);
+    const u = document.createElement('div');
+    u.className='chat-msg chat-user';
+    u.textContent = h.a;
+    chat.appendChild(u);
+  });
+
+  if(s.done){
+    const res = document.createElement('div');
+    res.className='result-card';
+    res.innerHTML = `🎉 ${escapeHtml(s.result)} 🎉`;
+    chat.appendChild(res);
+
+    const rb = document.createElement('button');
+    rb.className='btn btn-primary';
+    rb.style.display='block';
+    rb.style.margin='20px auto';
+    rb.textContent='↺ Reiniciar conversación';
+    rb.onclick = startTest;
+    chat.appendChild(rb);
+    return;
+  }
+
+  const node = s.current;
+  if(!node){
+    const warn = document.createElement('div');
+    warn.className='chat-msg chat-bot';
+    warn.innerHTML = '<b>⚠</b> El nodo inicial no está conectado. Vuelve al editor y conecta el inicio.';
+    chat.appendChild(warn);
+    const rb = document.createElement('button');
+    rb.className='btn btn-primary';
+    rb.style.margin='20px auto';
+    rb.style.display='block';
+    rb.textContent='↺ Reiniciar';
+    rb.onclick = startTest;
+    chat.appendChild(rb);
+    return;
+  }
+
+  if(node.type==='result'){
+    s.done = true;
+    s.result = node.text;
+    renderTest();
+    return;
+  }
+
+  const q = document.createElement('div');
+  q.className='chat-msg chat-bot';
+  q.innerHTML = `<b>🤖</b> ${escapeHtml(node.text)}`;
+  chat.appendChild(q);
+
+  const answers = node.answers || [];
+  if(answers.length === 0){
+    const warn = document.createElement('div');
+    warn.className='chat-msg chat-bot';
+    warn.innerHTML = '<b>⚠</b> Esta pregunta no tiene respuestas configuradas.';
+    chat.appendChild(warn);
+  } else {
+    const opts = document.createElement('div');
+    opts.className='test-options';
+    answers.forEach(a=>{
+      const btn = document.createElement('button');
+      btn.className='opt-btn';
+      btn.textContent = a.text;
+      const conn = state.tree.connections.find(c=>c.from===node.id && c.answerId===a.id);
+      if(!conn){
+        btn.style.opacity = .4;
+        btn.style.borderStyle = 'dashed';
+        btn.title = 'Sin conectar';
+        btn.onclick = ()=> toast('Esa respuesta no está conectada 🔗','error');
+      } else {
+        btn.onclick = ()=>{
+          s.history.push({q:node.text, a:a.text});
+          s.current = nodeById(conn.to);
+          renderTest();
+        };
+      }
+      opts.appendChild(btn);
+    });
+    chat.appendChild(opts);
+  }
+
+  const rb = document.createElement('button');
+  rb.className='btn btn-soft';
+  rb.style.marginTop='20px';
+  rb.textContent='↺ Reiniciar';
+  rb.onclick = startTest;
+  chat.appendChild(rb);
+}
+
+/* =====================================================================
+   VALIDATION
+   ===================================================================== */
+function validate(){
+  const errs=[];
+  const nodes = state.tree.nodes;
+  const starts = nodes.filter(n=>n.type==='start');
+  if(starts.length===0) errs.push('No existe un nodo inicial.');
+  if(starts.length>1) errs.push('Hay más de un nodo inicial.');
+
+  nodes.forEach(n=>{
+    if(n.type==='question'||n.type==='condition'){
+      if(!n.answers || n.answers.length<2) errs.push(`"${truncate(n.text,30)}" debe tener al menos 2 respuestas.`);
+      (n.answers||[]).forEach(a=>{
+        if(!state.tree.connections.find(c=>c.from===n.id && c.answerId===a.id))
+          errs.push(`La respuesta "${a.text}" de "${truncate(n.text,25)}" no está conectada.`);
+      });
+    }
+    if(n.type==='result' && !(n.text||'').trim()) errs.push('Hay un resultado sin contenido.');
+  });
+
+  const start = starts[0];
+  if(start){
+    const reach = new Set();
+    const q=[start.id];
+    while(q.length){
+      const id=q.shift();
+      if(reach.has(id)) continue;
+      reach.add(id);
+      state.tree.connections.filter(c=>c.from===id).forEach(c=>q.push(c.to));
+    }
+    nodes.forEach(n=>{
+      if(!reach.has(n.id)) errs.push(`El nodo "${truncate(n.text,25)}" está desconectado.`);
+    });
+  }
+
+  const color={}; let cyc=false;
+  function dfs(id){
+    color[id]=1;
+    state.tree.connections.filter(c=>c.from===id).forEach(c=>{
+      if(color[c.to]===1) cyc=true;
+      else if(!color[c.to]) dfs(c.to);
+    });
+    color[id]=2;
+  }
+  if(start) dfs(start.id);
+  if(cyc) errs.push('Se detectó un ciclo infinito.');
+
+  const box = $('#validationList');
+  box.style.display='block';
+  if(errs.length===0){
+    box.innerHTML = '<strong style="color:#059669">✅ ¡Todo correcto! Tu árbol está listo.</strong>';
+    toast('¡Validación exitosa! 🎉','ok');
+  } else {
+    box.innerHTML = `<strong style="color:#DC2626">Se encontraron ${errs.length} problema(s):</strong><br>` +
+      errs.map(e=>'• '+escapeHtml(e)).join('<br>');
+    toast(errs[0],'error');
+  }
+}
+
+/* =====================================================================
+   TOAST
+   ===================================================================== */
+let toastT;
+function toast(msg, type){
+  const t=$('#toast');
+  t.textContent=msg;
+  t.className='toast show '+(type||'');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.className='toast '+(type||''),3000);
+}
+
+/* =====================================================================
+   TABS
+   ===================================================================== */
+$$('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    $$('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const name = tab.dataset.tab;
+    state.currentTab = name;
+    $$('.workspace').forEach(w=>w.classList.toggle('active', w.dataset.ws===name));
+    renderAll();
+  };
+});
+
+function renderAll(){
+  if(state.currentTab==='tree') renderTree();
+  if(state.currentTab==='scratch') renderScratch();
+  if(state.currentTab==='test') renderTest();
+}
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+function renderHome(){
+  const list = loadProjects().sort((a,b)=>b.modified-a.modified);
+  const grid = $('#projectsGrid');
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="empty-emoji">🌱</span>Aún no tienes proyectos. ¡Crea el primero y empieza la aventura!</div>';
+    return;
+  }
+  const emojis = ['🎬','🎮','🚀','🎨','🎯','🌟','🎪','🎭','🌈','⚡'];
+  grid.innerHTML = list.map((p,i)=>`
+    <div class="proj-card">
+      <h3><span class="proj-emoji">${emojis[i % emojis.length]}</span> ${escapeHtml(p.name)}</h3>
+      <small>📅 Modificado: ${new Date(p.modified).toLocaleString('es')}</small>
+      <small>🌳 ${p.tree.nodes.length} nodos • 🔗 ${p.tree.connections.length} conexiones</small>
+      <div class="proj-actions">
+        <button class="btn btn-soft" data-open="${p.id}">✏ Abrir</button>
+        <button class="btn btn-ghost" data-dup="${p.id}">⧉ Duplicar</button>
+        <button class="btn btn-danger" data-del="${p.id}">🗑</button>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('[data-open]').forEach(b=> b.onclick=()=> openProject(b.dataset.open));
+  grid.querySelectorAll('[data-dup]').forEach(b=> b.onclick=()=> duplicateProject(b.dataset.dup));
+  grid.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
+    if(confirm('¿Eliminar este proyecto?')){
+      persistProjects(loadProjects().filter(x=>x.id!==b.dataset.del));
+      renderHome();
+    }
+  });
+}
+function openProject(id){
+  const p = loadProjects().find(x=>x.id===id); if(!p) return;
+  state.projectId = p.id; state.name = p.name;
+  state.tree = JSON.parse(JSON.stringify(p.tree));
+  state.history=[]; state.historyIdx=-1; snapshot();
+  $('#projectName').value = p.name;
+  setSaveStatus('Guardado ✔', true);
+  enterEditor();
+}
+function duplicateProject(id){
+  const p = loadProjects().find(x=>x.id===id); if(!p) return;
+  const copy = {id:'p_'+Date.now(), name:p.name+' (copia)', tree:JSON.parse(JSON.stringify(p.tree)), modified:Date.now()};
+  const list = loadProjects(); list.unshift(copy); persistProjects(list);
+  renderHome();
+}
+function enterEditor(){
+  $('#home').style.display='none';
+  $('#editor').style.display='flex';
+  setTimeout(()=>{ renderAll(); }, 30);
+}
+function exitEditor(){
+  saveProject(true);
+  $('#editor').style.display='none';
+  $('#home').style.display='block';
+  renderHome();
+}
+
+$('#btnNew').onclick = ()=>{
+  state.projectId = 'p_'+Date.now();
+  state.name = 'Nuevo proyecto';
+  state.tree = newTree();
+  state.selected={node:null,edge:null};
+  state.view={x:0,y:0,scale:1};
+  state.history=[]; state.historyIdx=-1; snapshot();
+  $('#projectName').value = state.name;
+  setSaveStatus('Sin cambios');
+  enterEditor();
+};
+$('#btnHome').onclick = exitEditor;
+$('#projectName').addEventListener('input', e=>{
+  state.name = e.target.value.trim() || 'Sin título';
+  setSaveStatus('Cambios sin guardar');
+});
+$('#btnSave').onclick = ()=> saveProject();
+$('#btnUndo').onclick = undo;
+$('#btnRedo').onclick = redo;
+$('#btnValidate').onclick = validate;
+
+$('#importInput').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const data = JSON.parse(r.result);
+      state.projectId = 'p_'+Date.now();
+      state.name = data.name || 'Importado';
+      state.tree = data.tree || data;
+      if(!state.tree.nodes) throw new Error('Formato inválido');
+      state.history=[]; state.historyIdx=-1; snapshot();
+      $('#projectName').value = state.name;
+      enterEditor();
+      toast('¡Proyecto importado! 📥','ok');
+    }catch(err){ toast('Archivo inválido 🚫','error'); }
+  };
+  r.readAsText(f);
+});
+
+/* =====================================================================
+   EXPORT
+   ===================================================================== */
+$('#btnExportMenu').onclick = e=>{
+  e.stopPropagation();
+  const m = $('#exportMenu');
+  m.style.display = m.style.display==='none'?'block':'none';
+};
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#btnExportMenu') && !e.target.closest('#exportMenu'))
+    $('#exportMenu').style.display='none';
+});
+$$('#exportMenu [data-exp]').forEach(b=> b.onclick = ()=>{
+  $('#exportMenu').style.display='none';
+  doExport(b.dataset.exp);
+});
+
+function doExport(kind){
+  if(kind==='json'){
+    download(state.name+'.json', JSON.stringify({name:state.name, tree:state.tree}, null, 2), 'application/json');
+  }
+  if(kind==='png' || kind==='pdf'){
+    exportSvgToImage('#treeCanvas', kind==='pdf'?'pdf':'png', state.name+'_arbol');
+  }
+  if(kind==='txt'){
+    download(state.name+'_logica.txt', scratchToText(), 'text/plain');
+  }
+  if(kind==='sb3'){
+    exportSb3();
+  }
+}
+
+function download(name, content, mime){
+  const blob = new Blob([content], {type:mime});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+function exportSvgToImage(sel, format, name){
+  const svgEl = document.querySelector(sel);
+  if(!svgEl){ toast('Vista no disponible','error'); return; }
+  const clone = svgEl.cloneNode(true);
+  clone.setAttribute('xmlns', SVG_NS_STR);
+  let bb;
+  try{ bb = svgEl.getBBox(); }catch{ bb = {x:0,y:0,width:800,height:600}; }
+  const pad = 20;
+  const w = Math.max(100, bb.width+pad*2), h = Math.max(100, bb.height+pad*2);
+  clone.setAttribute('width', w); clone.setAttribute('height', h);
+  clone.setAttribute('viewBox', `${bb.x-pad} ${bb.y-pad} ${w} ${h}`);
+  const data = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.onload = ()=>{
+    const canvas = document.createElement('canvas');
+    canvas.width = w*2; canvas.height = h*2;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FEF6FF'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img, 0,0, canvas.width, canvas.height);
+    if(format==='png'){
+      canvas.toBlob(bl=>{
+        const a = document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=name+'.png'; a.click();
+      });
+    } else {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({orientation: w>h?'landscape':'portrait', unit:'px', format:[w,h]});
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0,0,w,h);
+      pdf.save(name+'.pdf');
+    }
+  };
+  img.onerror = ()=> toast('Error al exportar imagen','error');
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(data)));
+}
+
+function scratchToText(){
+  const start = state.tree.nodes.find(n=>n.type==='start');
+  const lines = ['AL PRESIONAR BANDERA VERDE'];
+  const visited = new Set();
+  function walk(node, ind){
+    if(!node || visited.has(node.id)) return;
+    visited.add(node.id);
+    const pad = '  '.repeat(ind);
+    if(node.type==='question'){
+      const answers = node.answers || [];
+      const menuTxt = node.text + '  ' + answers.map((a,i)=>`${i+1}) ${a.text}`).join('  ');
+      lines.push(`${pad}PREGUNTAR "${menuTxt}" Y ESPERAR`);
+      lines.push(`${pad}REPETIR HASTA QUE LA RESPUESTA SEA VÁLIDA`);
+      answers.forEach((a,i)=>{
+        const c = state.tree.connections.find(x=>x.from===node.id && x.answerId===a.id);
+        lines.push(`${pad}SI RESPUESTA = "${i+1}" (${a.text}) ENTONCES`);
+        if(c) walk(nodeById(c.to), ind+1);
+        lines.push(`${pad}  DETENER ESTE SCRIPT`);
+      });
+    } else if(node.type==='result'){
+      lines.push(`${pad}DECIR "${node.text}"`);
+      lines.push(`${pad}DETENER ESTE SCRIPT`);
+    }
+  }
+  if(start){
+    const conns = state.tree.connections.filter(c=>c.from===start.id);
+    conns.forEach(c=>walk(nodeById(c.to), 1));
+  }
+  return lines.join('\n');
+}
+
+/* =====================================================================
+   EXPORT .sb3 — CON LÓGICA CORREGIDA
+   ===================================================================== */
+function exportSb3(){
+  if(typeof JSZip==='undefined'){ toast('JSZip no cargado','error'); return; }
+  const zip = new JSZip();
+  const blocks = {};
+  let counter = 0;
+  const newId = () => 'b' + (++counter);
+
+  const lit = (text) => [1, [10, text]];
+
+  const whenId = newId();
+  blocks[whenId] = {
+    opcode: 'event_whenflagclicked',
+    next: null, parent: null, inputs: {}, fields: {},
+    shadow: false, topLevel: true, x: 0, y: 0
+  };
+
+  function buildFromNode(nodeId, visited){
+    const node = nodeById(nodeId);
+    if(!node) return null;
+    if(visited.has(node.id)) return null;
+    const v = new Set(visited); v.add(node.id);
+
+    if(node.type === 'result'){
+      const sayId = newId();
+      blocks[sayId] = {
+        opcode: 'looks_say', next: null, parent: null,
+        inputs: { MESSAGE: lit(node.text || '(sin texto)') },
+        fields: {}, shadow: false, topLevel: false
+      };
+      const stopId = newId();
+      blocks[stopId] = {
+        opcode: 'control_stop', next: null, parent: sayId,
+        inputs: {}, fields: { STOP_OPTION: ['this script', null] },
+        shadow: false, topLevel: false
+      };
+      blocks[sayId].next = stopId;
+      return sayId;
+    }
+
+    if(node.type === 'question'){
+      const answers = node.answers || [];
+      const menuTxt = node.text + '\n' +
+        answers.map((a,i) => `${i+1}) ${a.text}`).join('\n') +
+        '\n\nEscribe el número:';
+
+      const askId = newId();
+      blocks[askId] = {
+        opcode: 'sensing_askandwait', next: null, parent: null,
+        inputs: { QUESTION: lit(menuTxt) },
+        fields: {}, shadow: false, topLevel: false
+      };
+
+      const conditions = answers.map((a,i) => {
+        const eqId = newId();
+        const aId = newId();
+        const nId = newId();
+        blocks[eqId] = {
+          opcode: 'operator_equals', next: null, parent: null,
+          inputs: {
+            OPERAND1: [3, aId, [10, '']],
+            OPERAND2: [3, nId, [10, '']]
+          },
+          fields: {}, shadow: false, topLevel: false
+        };
+        blocks[aId] = {
+          opcode: 'sensing_answer', next: null, parent: eqId,
+          inputs: {}, fields: {}, shadow: false, topLevel: false
+        };
+        blocks[nId] = {
+          opcode: 'math_number', next: null, parent: eqId,
+          inputs: {}, fields: { NUM: [String(i+1), null] },
+          shadow: true, topLevel: false
+        };
+        return eqId;
+      });
+
+      let validExpr = conditions[0];
+      for(let i=1; i<conditions.length; i++){
+        const orId = newId();
+        blocks[orId] = {
+          opcode: 'operator_or', next: null, parent: null,
+          inputs: {
+            OPERAND1: [2, validExpr],
+            OPERAND2: [2, conditions[i]]
+          },
+          fields: {}, shadow: false, topLevel: false
+        };
+        blocks[validExpr].parent = orId;
+        blocks[conditions[i]].parent = orId;
+        validExpr = orId;
+      }
+
+      const reAskId = newId();
+      blocks[reAskId] = {
+        opcode: 'sensing_askandwait', next: null, parent: null,
+        inputs: { QUESTION: lit('Opción inválida.\n' + menuTxt) },
+        fields: {}, shadow: false, topLevel: false
+      };
+
+      const loopId = newId();
+      blocks[loopId] = {
+        opcode: 'control_repeat_until', next: null, parent: null,
+        inputs: {
+          CONDITION: [2, validExpr],
+          SUBSTACK: [2, reAskId]
+        },
+        fields: {}, shadow: false, topLevel: false
+      };
+      blocks[validExpr].parent = loopId;
+      blocks[reAskId].parent = loopId;
+
+      blocks[askId].next = loopId;
+      blocks[loopId].parent = askId;
+
+      let prevId = loopId;
+      answers.forEach((a, i) => {
+        const conn = state.tree.connections.find(c => c.from===node.id && c.answerId===a.id);
+        if(!conn) return;
+        const branchHead = buildFromNode(conn.to, v);
+
+        const ifCondId = newId();
+        const ifAnsId = newId();
+        const ifNumId = newId();
+        blocks[ifCondId] = {
+          opcode: 'operator_equals', next: null, parent: null,
+          inputs: {
+            OPERAND1: [3, ifAnsId, [10, '']],
+            OPERAND2: [3, ifNumId, [10, '']]
+          },
+          fields: {}, shadow: false, topLevel: false
+        };
+        blocks[ifAnsId] = {
+          opcode: 'sensing_answer', next: null, parent: ifCondId,
+          inputs: {}, fields: {}, shadow: false, topLevel: false
+        };
+        blocks[ifNumId] = {
+          opcode: 'math_number', next: null, parent: ifCondId,
+          inputs: {}, fields: { NUM: [String(i+1), null] },
+          shadow: true, topLevel: false
+        };
+
+        const ifId = newId();
+        blocks[ifId] = {
+          opcode: 'control_if', next: null, parent: null,
+          inputs: {
+            CONDITION: [2, ifCondId],
+            SUBSTACK: branchHead ? [2, branchHead] : null
+          },
+          fields: {}, shadow: false, topLevel: false
+        };
+        blocks[ifCondId].parent = ifId;
+        if(branchHead) blocks[branchHead].parent = ifId;
+
+        blocks[prevId].next = ifId;
+        blocks[ifId].parent = prevId;
+        prevId = ifId;
+      });
+
+      return askId;
+    }
+
+    if(node.type === 'condition'){
+      const conns = state.tree.connections.filter(c => c.from===node.id);
+      const trueHead = conns[0] ? buildFromNode(conns[0].to, v) : null;
+      const falseHead = conns[1] ? buildFromNode(conns[1].to, v) : null;
+
+      const condId = newId();
+      const aId = newId();
+      const litId = newId();
+      blocks[condId] = {
+        opcode: 'operator_equals', next: null, parent: null,
+        inputs: {
+          OPERAND1: [3, aId, [10, '']],
+          OPERAND2: [3, litId, [10, '']]
+        },
+        fields: {}, shadow: false, topLevel: false
+      };
+      blocks[aId] = {
+        opcode: 'sensing_answer', next: null, parent: condId,
+        inputs: {}, fields: {}, shadow: false, topLevel: false
+      };
+      blocks[litId] = {
+        opcode: 'text', next: null, parent: condId,
+        inputs: {}, fields: { TEXT: ['verdadero', null] },
+        shadow: true, topLevel: false
+      };
+
+      const ifElseId = newId();
+      blocks[ifElseId] = {
+        opcode: 'control_if_else', next: null, parent: null,
+        inputs: {
+          CONDITION: [2, condId],
+          SUBSTACK: trueHead ? [2, trueHead] : null,
+          SUBSTACK2: falseHead ? [2, falseHead] : null
+        },
+        fields: {}, shadow: false, topLevel: false
+      };
+      blocks[condId].parent = ifElseId;
+      if(trueHead) blocks[trueHead].parent = ifElseId;
+      if(falseHead) blocks[falseHead].parent = ifElseId;
+      return ifElseId;
+    }
+
+    return null;
+  }
+
+  const start = state.tree.nodes.find(n => n.type === 'start');
+  if(start){
+    const conns = state.tree.connections.filter(c => c.from === start.id);
+    let prev = whenId;
+    conns.forEach(c => {
+      const branchHead = buildFromNode(c.to, new Set([start.id]));
+      if(branchHead){
+        let last = prev;
+        while(blocks[last] && blocks[last].next) last = blocks[last].next;
+        blocks[last].next = branchHead;
+        blocks[branchHead].parent = last;
+        let cur = branchHead;
+        while(blocks[cur] && blocks[cur].next) cur = blocks[cur].next;
+        prev = cur;
+      }
+    });
+  }
+
+  const project = {
+    targets: [{
+      isStage: true, name: 'Stage',
+      variables: {},
+      lists: {}, broadcasts: {},
+      blocks: blocks, comments: {}, currentCostume: 0,
+      costumes: [{
+        name: 'backdrop1',
+        assetId: 'cd21514d0531fdffb22204e0ec5ed84a',
+        md5ext: 'cd21514d0531fdffb22204e0ec5ed84a.svg',
+        dataFormat: 'svg'
+      }],
+      sounds: [], volume: 100, layerOrder: 0,
+      tempo: 60, videoTransparency: 50, videoState: 'off',
+      textToSpeechLanguage: null
+    }],
+    monitors: [], extensions: [],
+    meta: { semver: '3.0.0', vm: '0.2.0', agent: 'MireLab' }
+  };
+
+  zip.file('project.json', JSON.stringify(project));
+  zip.file('cd21514d0531fdffb22204e0ec5ed84a.svg',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#fff"/></svg>');
+
+  zip.generateAsync({ type: 'blob' }).then(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = state.name + '.sb3';
+    a.click();
+    toast('¡Proyecto Scratch generado! 🐱','ok');
+  }).catch(err => {
+    toast('Error generando .sb3: ' + err.message,'error');
+  });
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+renderHome();
+window.addEventListener('resize', ()=>{ if(state.currentTab==='tree') renderTree(); });
+
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA') return;
+  if((e.key==='Delete' || e.key==='Backspace') && state.currentTab==='tree'){
+    if(state.selected.node || state.selected.edge){ $('#btnDeleteSel').click(); }
+  }
+  if((e.ctrlKey||e.metaKey) && e.key==='z'){ e.preventDefault(); undo(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='y'){ e.preventDefault(); redo(); }
+  if(e.key==='Escape'){ closeProps(); }
+});
+</script>
+</body>
+</html>
