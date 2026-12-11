@@ -32,3 +32,47 @@ https://112Miry04.github.io/MireLogic/
 6. Exporta a `.sb3` y cárgalo en [scratch.mit.edu](https://scratch.mit.edu) → Crear → Archivo → Cargar desde tu computadora.
 
 ### Sintaxis del editor de código
+
+INICIO
+PREGUNTA: ¿Qué género de película prefieres? | Animación | Acción | Comedia
+→ Animación: RESULTADO: Zootopia
+→ Acción: RESULTADO: Los Vengadores
+→ Comedia: RESULTADO: Mi pobre angelito
+
+## Tecnologías
+
+- **HTML5** + **CSS3** (diseño responsive, gradientes, animaciones)
+- **JavaScript** (sin frameworks)
+- **JSZip** — generación de archivos `.sb3`
+- **jsPDF** — exportación a PDF
+- **Google Fonts** — Orbitron, Rajdhani y JetBrains Mono
+
+
+## Cómo funciona la exportación a Scratch
+
+Cada pregunta se convierte en:
+
+1. Un bloque `sensing_askandwait` con un menú numerado.
+2. Un bucle `control_repeat_until` que valida la respuesta.
+3. Un bloque `control_if` por cada opción que ejecuta la rama correspondiente.
+4. Cada resultado termina con `control_stop` para evitar que se ejecuten ramas hermanas.
+
+El archivo `.sb3` resultante se puede cargar directamente en Scratch y funciona sin modificaciones.
+
+## Valor educativo
+
+MireLab ayuda a los estudiantes a:
+
+- Comprender la lógica de árboles de decisión.
+- Practicar condicionales (`si... entonces`) y bucles (`repetir hasta`).
+- Conectar el diseño visual con la programación real.
+- Probar su lógica antes de programarla.
+
+## Autor
+
+Creado por **Mire** ([@112Miry04](https://github.com/112Miry04)).
+
+## Agradecimientos
+
+- Inspirado en la pedagogía de [Scratch](https://scratch.mit.edu) (MIT Media Lab).
+- Diseño basado en la estética de videojuegos educativos modernos.
