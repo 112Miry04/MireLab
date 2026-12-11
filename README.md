@@ -4,7 +4,7 @@
 
 ## Demo
 
-https://112Miry04.github.io/MireLogic/
+https://112Miry04.github.io/MireLab/
 
 ## Características
 
