@@ -3,332 +3,467 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🚀 MireLab</title>
+<title>MireLab</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --purple:#8B5CF6; --purple-dark:#6D28D9;
-    --pink:#EC4899; --pink-dark:#BE185D;
-    --teal:#14B8A6; --yellow:#FACC15;
-    --orange:#FB923C; --coral:#F87171;
-    --blue:#38BDF8;
-    --bg:#FEF6FF; --bg2:#F0F9FF;
-    --ink:#1F2937; --muted:#6B7280;
-    --card:#ffffff;
-    --line:#E9D5FF;
-    --radius:22px;
-    --shadow-pink:0 12px 32px rgba(236,72,153,.25);
-    --shadow-purple:0 12px 32px rgba(139,92,246,.25);
-    --shadow-teal:0 12px 32px rgba(20,184,166,.25);
-    --font-title:'Baloo 2', cursive;
-    --font-body:'Nunito', sans-serif;
+    --bg-0:#0a0a1a;
+    --bg-1:#12122a;
+    --bg-2:#1a1a3a;
+    --bg-3:#242450;
+    --neon-pink:#ff2e88;
+    --neon-cyan:#00e5ff;
+    --neon-purple:#a855f7;
+    --neon-green:#22ff88;
+    --neon-yellow:#ffcc00;
+    --neon-orange:#ff7700;
+    --neon-red:#ff3355;
+    --text-1:#e8e8ff;
+    --text-2:#a0a0c0;
+    --text-3:#6a6a8a;
+    --line:#2a2a50;
+    --radius:14px;
+    --font-title:'Orbitron', sans-serif;
+    --font-body:'Rajdhani', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
   }
   *{box-sizing:border-box}
   body{
-    margin:0;font-family:var(--font-body);background:
-      radial-gradient(circle at 15% 15%, rgba(236,72,153,.08) 0%, transparent 45%),
-      radial-gradient(circle at 85% 20%, rgba(56,189,248,.10) 0%, transparent 45%),
-      radial-gradient(circle at 50% 90%, rgba(20,184,166,.08) 0%, transparent 45%),
-      linear-gradient(135deg,#FEF6FF 0%,#F0F9FF 100%);
-    color:var(--ink);overflow-x:hidden;
-    background-attachment:fixed;
+    margin:0;font-family:var(--font-body);background:var(--bg-0);color:var(--text-1);
+    overflow-x:hidden;font-weight:600;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(168,85,247,.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(0,229,255,.10) 0%, transparent 50%),
+      linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
   }
-  button{font-family:inherit;cursor:pointer;border:none;transition:.2s;font-weight:700}
-  button:active{transform:scale(.95)}
-  h1,h2,h3,h4{font-family:var(--font-title);margin:0;letter-spacing:.3px}
+  button{font-family:inherit;cursor:pointer;border:none;transition:.15s;font-weight:700}
+  button:active{transform:scale(.97)}
+  h1,h2,h3,h4{font-family:var(--font-title);margin:0;letter-spacing:1px}
 
-  .btn{padding:12px 22px;border-radius:18px;font-weight:700;font-size:15px;position:relative;overflow:hidden}
-  .btn::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(255,255,255,.4);pointer-events:none}
-  .btn-primary{background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;box-shadow:var(--shadow-pink)}
-  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 40px rgba(236,72,153,.45)}
-  .btn-soft{background:linear-gradient(135deg,#E9D5FF,#DBEAFE);color:var(--purple-dark)}
-  .btn-soft:hover{transform:translateY(-2px);box-shadow:var(--shadow-purple)}
-  .btn-ghost{background:transparent;color:var(--muted);border:2px solid var(--line)}
-  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:var(--purple)}
-  .btn-danger{background:linear-gradient(135deg,#F87171,#EC4899);color:#fff;box-shadow:0 8px 24px rgba(248,113,113,.35)}
+  /* ============ BOTONES ============ */
+  .btn{
+    padding:11px 20px;border-radius:10px;font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:1.5px;font-family:var(--font-body);
+    border:2px solid transparent;position:relative;overflow:hidden;
+  }
+  .btn::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.15) 0%, transparent 50%);
+    pointer-events:none;border-radius:inherit;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));
+    color:#fff;box-shadow:0 0 20px rgba(255,46,136,.5), inset 0 -3px 0 rgba(0,0,0,.3);
+  }
+  .btn-primary:hover{box-shadow:0 0 30px rgba(255,46,136,.8), inset 0 -3px 0 rgba(0,0,0,.3);transform:translateY(-2px)}
+  .btn-soft{
+    background:rgba(168,85,247,.15);color:var(--neon-cyan);
+    border-color:var(--neon-purple);box-shadow:0 0 10px rgba(168,85,247,.3);
+  }
+  .btn-soft:hover{background:rgba(168,85,247,.3);box-shadow:0 0 20px rgba(168,85,247,.6)}
+  .btn-ghost{background:transparent;color:var(--text-2);border-color:var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05);color:var(--text-1);border-color:var(--neon-cyan)}
+  .btn-danger{background:linear-gradient(135deg,var(--neon-red),#cc1144);color:#fff;box-shadow:0 0 15px rgba(255,51,85,.4)}
   .icon-btn{
-    padding:9px 12px;background:#fff;border:2px solid var(--line);border-radius:14px;
-    font-size:16px;color:var(--ink);box-shadow:0 4px 12px rgba(139,92,246,.08);
+    padding:8px 11px;background:var(--bg-2);border:2px solid var(--line);
+    border-radius:10px;font-size:16px;color:var(--text-1);
   }
-  .icon-btn:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:var(--shadow-purple)}
+  .icon-btn:hover{background:var(--bg-3);border-color:var(--neon-cyan);color:var(--neon-cyan)}
 
-  /* ===== HOME ===== */
+  /* Iconos SVG */
+  .ico{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:currentColor}
+
+  /* ============ HOME ============ */
   #home{max-width:1200px;margin:0 auto;padding:32px 20px 80px}
-  .logo-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px}
-  .logo{display:flex;align-items:center;gap:12px}
-  .logo-emoji{font-size:52px;filter:drop-shadow(0 6px 12px rgba(236,72,153,.35));animation:float 3s ease-in-out infinite}
-  .logo-text{font-size:42px;font-weight:800;background:linear-gradient(135deg,#EC4899,#8B5CF6,#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
-  .logo-sub{font-size:14px;color:var(--muted);font-family:var(--font-body);font-weight:600;margin-top:-4px}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+  .logo-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo-mark{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 30px rgba(255,46,136,.5), inset 0 -4px 0 rgba(0,0,0,.3);
+    position:relative;overflow:hidden;
+  }
+  .logo-mark::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.25) 0%, transparent 50%);
+  }
+  .logo-mark svg{width:30px;height:30px;fill:#fff;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+  .logo-text{font-size:32px;font-weight:900;letter-spacing:3px;
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple),var(--neon-cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 40px rgba(255,46,136,.4);
+  }
+  .logo-sub{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:3px;font-weight:700;margin-top:2px}
 
   .hero{
-    position:relative;overflow:hidden;
-    background:linear-gradient(135deg,#EC4899 0%,#8B5CF6 50%,#38BDF8 100%);
-    color:#fff;border-radius:32px;padding:48px 40px;margin-bottom:40px;
-    box-shadow:0 24px 60px rgba(139,92,246,.4);
+    position:relative;overflow:hidden;background:linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border:2px solid var(--line);border-radius:24px;padding:44px 40px;margin-bottom:40px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 40px rgba(168,85,247,.08);
   }
   .hero::before{
-    content:'';position:absolute;inset:-50%;
-    background:
-      radial-gradient(circle at 20% 30%, rgba(255,255,255,.25) 0%, transparent 25%),
-      radial-gradient(circle at 80% 70%, rgba(255,255,255,.20) 0%, transparent 30%),
-      radial-gradient(circle at 50% 50%, rgba(255,255,255,.10) 0%, transparent 40%);
-    animation:rotate 20s linear infinite;
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-pink), transparent);
+    animation:scan 3s linear infinite;
   }
-  @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
   .hero-content{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  .hero h1{font-size:52px;line-height:1.1;margin-bottom:12px;text-shadow:0 4px 20px rgba(0,0,0,.2)}
-  .hero p{font-size:18px;opacity:.95;max-width:560px;line-height:1.6;font-weight:600}
-  .hero-emojis{font-size:80px;letter-spacing:-10px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
-  .hero .btn-primary{background:#fff;color:var(--purple-dark);box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:17px;padding:16px 32px}
-  .hero .btn-primary:hover{box-shadow:0 20px 44px rgba(0,0,0,.35)}
+  .hero h1{font-size:44px;line-height:1.1;margin-bottom:14px;color:var(--text-1);
+    text-shadow:0 0 30px rgba(0,229,255,.4);letter-spacing:2px}
+  .hero h1 .accent{color:var(--neon-cyan);text-shadow:0 0 20px var(--neon-cyan)}
+  .hero p{font-size:16px;color:var(--text-2);max-width:560px;line-height:1.6;letter-spacing:.3px}
+  .hero-visual{display:flex;gap:12px}
+  .hero-visual .panel{
+    width:64px;height:64px;border-radius:12px;
+    background:linear-gradient(135deg,var(--bg-3),var(--bg-2));
+    border:2px solid var(--neon-cyan);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 20px rgba(0,229,255,.3);animation:pulse 2s ease-in-out infinite;
+  }
+  .hero-visual .panel:nth-child(2){border-color:var(--neon-pink);box-shadow:0 0 20px rgba(255,46,136,.3);animation-delay:.3s}
+  .hero-visual .panel:nth-child(3){border-color:var(--neon-green);box-shadow:0 0 20px rgba(34,255,136,.3);animation-delay:.6s}
+  @keyframes pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .hero-visual svg{width:32px;height:32px}
 
   .section-title{
-    font-size:28px;margin:32px 0 20px;display:flex;align-items:center;gap:10px;
+    font-size:20px;margin:36px 0 20px;display:flex;align-items:center;gap:12px;
+    color:var(--text-1);text-transform:uppercase;letter-spacing:2px;
   }
-  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .section-title::before{
+    content:'';width:4px;height:24px;
+    background:linear-gradient(180deg,var(--neon-pink),var(--neon-purple));
+    box-shadow:0 0 10px var(--neon-pink);border-radius:2px;
+  }
+
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
   .proj-card{
-    background:#fff;border-radius:24px;padding:22px;border:3px solid transparent;
+    background:linear-gradient(135deg,var(--bg-2),var(--bg-1));
+    border:2px solid var(--line);border-radius:var(--radius);padding:20px;
     display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
-    transition:.25s;box-shadow:0 8px 24px rgba(139,92,246,.10);
+    transition:.2s;
   }
   .proj-card::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:6px;
-    background:linear-gradient(90deg,#EC4899,#8B5CF6,#38BDF8);
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));
+    box-shadow:0 0 12px var(--neon-cyan);
   }
-  .proj-card:nth-child(6n+1)::before{background:linear-gradient(90deg,#EC4899,#F87171)}
-  .proj-card:nth-child(6n+2)::before{background:linear-gradient(90deg,#8B5CF6,#38BDF8)}
-  .proj-card:nth-child(6n+3)::before{background:linear-gradient(90deg,#14B8A6,#38BDF8)}
-  .proj-card:nth-child(6n+4)::before{background:linear-gradient(90deg,#FACC15,#FB923C)}
-  .proj-card:nth-child(6n+5)::before{background:linear-gradient(90deg,#F87171,#EC4899)}
-  .proj-card:nth-child(6n)::before{background:linear-gradient(90deg,#38BDF8,#14B8A6)}
-  .proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(139,92,246,.22);border-color:var(--purple)}
-  .proj-card h3{margin:4px 0 0;font-size:19px;display:flex;align-items:center;gap:8px}
-  .proj-card small{color:var(--muted);font-size:13px}
-  .proj-emoji{font-size:26px}
-  .proj-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .proj-actions button{padding:7px 12px;font-size:12px;border-radius:12px;font-weight:700}
+  .proj-card:hover{transform:translateY(-4px);border-color:var(--neon-cyan);box-shadow:0 12px 30px rgba(0,229,255,.15)}
+  .proj-card h3{margin:4px 0 0;font-size:16px;color:var(--text-1);letter-spacing:1px}
+  .proj-card small{color:var(--text-3);font-size:12px;font-weight:600;letter-spacing:.5px}
+  .proj-actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .proj-actions button{padding:7px 11px;font-size:11px;letter-spacing:.5px}
 
   .empty{
-    color:var(--muted);padding:50px 30px;text-align:center;background:#fff;
-    border-radius:24px;border:3px dashed var(--line);font-size:17px;
+    color:var(--text-3);padding:50px 30px;text-align:center;background:var(--bg-2);
+    border-radius:var(--radius);border:2px dashed var(--line);font-size:15px;
+    text-transform:uppercase;letter-spacing:2px;
   }
-  .empty-emoji{font-size:64px;display:block;margin-bottom:12px}
 
-  .import-row{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
-
-  /* ===== EDITOR ===== */
-  #editor{display:none;height:100vh;flex-direction:column;overflow:hidden;background:var(--bg)}
+  /* ============ EDITOR ============ */
+  #editor{display:none;height:100vh;flex-direction:column;overflow:hidden;background:var(--bg-0)}
   .topbar{
-    display:flex;align-items:center;gap:12px;padding:12px 20px;
-    background:linear-gradient(135deg,#fff,#FAF5FF);border-bottom:3px solid var(--line);
-    flex-wrap:wrap;box-shadow:0 4px 16px rgba(139,92,246,.06);
+    display:flex;align-items:center;gap:10px;padding:10px 16px;
+    background:linear-gradient(180deg,var(--bg-2),var(--bg-1));
+    border-bottom:2px solid var(--line);flex-wrap:wrap;
+    box-shadow:0 4px 20px rgba(0,0,0,.4);
   }
   .topbar input{
-    font-size:17px;font-weight:700;border:2px solid transparent;border-radius:14px;
-    padding:10px 14px;background:rgba(139,92,246,.05);color:var(--ink);min-width:200px;
-    font-family:var(--font-title);
+    font-size:14px;font-weight:700;border:2px solid var(--line);border-radius:8px;
+    padding:8px 12px;background:var(--bg-1);color:var(--text-1);min-width:200px;
+    font-family:var(--font-body);letter-spacing:1px;
   }
-  .topbar input:focus{outline:none;border-color:var(--purple);background:#fff}
+  .topbar input:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0 0 12px rgba(0,229,255,.3)}
   .save-status{
-    font-size:13px;color:var(--muted);min-width:100px;font-weight:700;
-    padding:6px 12px;border-radius:12px;background:rgba(107,114,128,.08);
+    font-size:11px;color:var(--text-3);min-width:100px;font-weight:700;
+    text-transform:uppercase;letter-spacing:1.5px;padding:4px 10px;border-radius:6px;
+    background:rgba(255,255,255,.03);
   }
-  .save-status.saved{color:#059669;background:rgba(20,184,166,.12)}
+  .save-status.saved{color:var(--neon-green);background:rgba(34,255,136,.08)}
   .spacer{flex:1}
 
   .tabs{
-    display:flex;gap:8px;padding:12px 20px 0;background:#fff;
-    border-bottom:3px solid var(--line);overflow-x:auto;flex-shrink:0;
+    display:flex;gap:0;padding:0 16px;background:var(--bg-1);
+    border-bottom:2px solid var(--line);overflow-x:auto;flex-shrink:0;
   }
   .tab{
-    padding:14px 24px;border-radius:18px 18px 0 0;font-weight:800;font-size:15px;
-    color:var(--muted);background:transparent;white-space:nowrap;font-family:var(--font-title);
-    border:3px solid transparent;border-bottom:none;position:relative;
+    padding:14px 22px;border-radius:0;font-weight:700;font-size:12px;
+    color:var(--text-3);background:transparent;white-space:nowrap;
+    font-family:var(--font-body);text-transform:uppercase;letter-spacing:1.5px;
+    border-bottom:3px solid transparent;position:relative;
   }
-  .tab:hover{color:var(--purple);background:rgba(139,92,246,.06)}
-  .tab.active{
-    background:linear-gradient(180deg,#FEF6FF,#fff);color:var(--purple-dark);
-    border-color:var(--line);border-bottom-color:#fff;margin-bottom:-3px;
-    box-shadow:0 -4px 12px rgba(139,92,246,.10);
-  }
+  .tab:hover{color:var(--text-1)}
+  .tab.active{color:var(--neon-cyan);border-bottom-color:var(--neon-cyan);
+    text-shadow:0 0 10px var(--neon-cyan)}
   .workspace{flex:1;display:none;overflow:hidden;position:relative}
   .workspace.active{display:flex}
 
-  /* Sidebar */
+  /* ============ SIDEBAR ============ */
   .sidebar{
-    width:230px;background:linear-gradient(180deg,#fff,#FAF5FF);
-    border-right:3px solid var(--line);padding:18px;
-    display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex-shrink:0;
+    width:220px;background:linear-gradient(180deg,var(--bg-2),var(--bg-1));
+    border-right:2px solid var(--line);padding:14px;
+    display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex-shrink:0;
   }
   .sidebar h4{
-    margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;
-    color:var(--purple-dark);font-family:var(--font-title);font-weight:800;
+    margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:2px;
+    color:var(--neon-cyan);font-family:var(--font-title);font-weight:700;
+    display:flex;align-items:center;gap:8px;
   }
-  .add-node{
-    display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;
-    font-weight:700;text-align:left;width:100%;background:#fff;
-    color:var(--ink);border:2px solid var(--line);font-size:14px;font-family:var(--font-title);
-  }
-  .add-node:hover{
-    transform:translateY(-2px) scale(1.02);border-color:var(--purple);
-    box-shadow:0 8px 20px rgba(139,92,246,.18);background:linear-gradient(135deg,#FEF6FF,#F0F9FF);
-  }
-  .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(139,92,246,.15)}
-  .sidebar .tip{
-    font-size:11px;color:var(--muted);line-height:1.7;margin-top:auto;
-    border-top:2px dashed var(--line);padding-top:14px;
-  }
-  .sidebar .tip b{color:var(--purple-dark)}
+  .sidebar h4::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
-  /* Canvas */
+  .add-node{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;
+    font-weight:700;text-align:left;width:100%;background:var(--bg-3);
+    color:var(--text-1);border:2px solid var(--line);font-size:13px;
+    font-family:var(--font-body);letter-spacing:.5px;text-transform:uppercase;
+  }
+  .add-node:hover{background:var(--bg-2);border-color:var(--neon-cyan);color:var(--neon-cyan);transform:translateX(3px)}
+  .dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;box-shadow:0 0 8px currentColor}
+  .node-start-dot{background:var(--neon-green);color:var(--neon-green)}
+  .node-question-dot{background:var(--neon-purple);color:var(--neon-purple)}
+  .node-condition-dot{background:var(--neon-yellow);color:var(--neon-yellow)}
+  .node-result-dot{background:var(--neon-red);color:var(--neon-red)}
+
+  .sidebar .tip{
+    font-size:10px;color:var(--text-3);line-height:1.8;margin-top:auto;
+    border-top:1px dashed var(--line);padding-top:12px;letter-spacing:.5px;
+    text-transform:uppercase;
+  }
+  .sidebar .tip b{color:var(--neon-cyan);font-weight:700}
+
+  /* ============ CANVAS ============ */
   .canvas-wrap{
     flex:1;position:relative;overflow:hidden;min-width:0;
-    background:
-      radial-gradient(circle, rgba(139,92,246,.10) 1.2px, transparent 1.2px) 0 0/26px 26px,
-      linear-gradient(135deg,#FEF6FF,#F0F9FF);
+    background-color:var(--bg-0);
+    background-image:
+      linear-gradient(rgba(0,229,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.06) 1px, transparent 1px),
+      radial-gradient(circle at 50% 50%, rgba(168,85,247,.06) 0%, transparent 70%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
   }
   svg#treeCanvas{width:100%;height:100%;display:block;cursor:grab;user-select:none}
   svg#treeCanvas.dragging{cursor:grabbing}
 
   .toolbar-float{
-    position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;
-    background:#fff;padding:10px;border-radius:20px;
-    box-shadow:0 12px 32px rgba(139,92,246,.20);border:3px solid var(--line);z-index:10;
+    position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;
+    background:var(--bg-2);padding:6px;border-radius:12px;
+    border:2px solid var(--line);z-index:10;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
   }
   .toolbar-float button{
-    width:44px;height:44px;font-size:20px;background:#fff;border:2px solid var(--line);
-    border-radius:14px;font-weight:800;color:var(--purple-dark);
+    width:38px;height:38px;font-size:16px;background:var(--bg-3);
+    border:2px solid var(--line);border-radius:8px;color:var(--text-1);font-weight:900;
   }
-  .toolbar-float button:hover{background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;border-color:transparent;transform:scale(1.08)}
+  .toolbar-float button:hover{background:var(--neon-cyan);color:var(--bg-0);border-color:var(--neon-cyan);box-shadow:0 0 12px var(--neon-cyan)}
 
-  /* Node styles */
+  /* Nodos del canvas */
   .node-box{cursor:pointer}
-  .node-rect{stroke-width:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08))}
-  .node-title{font-weight:800;font-size:11px;text-anchor:middle;pointer-events:none;letter-spacing:.8px;font-family:var(--font-title)}
-  .node-sub{font-size:12px;text-anchor:middle;pointer-events:none;fill:#444;font-weight:700}
-  .node-emoji{font-size:20px;pointer-events:none}
-  .node-hint{font-size:10px;text-anchor:middle;pointer-events:none;fill:#888;font-weight:700}
-  .edge{stroke:#C4B5FD;stroke-width:3;fill:none;marker-end:url(#arrow);cursor:pointer;transition:.15s}
-  .edge:hover{stroke:var(--pink);stroke-width:4}
-  .edge.selected{stroke:var(--coral);stroke-width:5}
-  .edge-label{font-size:11px;fill:var(--purple-dark);font-weight:800;pointer-events:none;font-family:var(--font-title)}
-  .port{fill:#fff;stroke-width:3;cursor:crosshair;transition:.15s}
-  .port:hover{fill:var(--yellow);transform:scale(1.3)}
-  .node-sel .node-rect{stroke:var(--yellow)!important;stroke-width:5!important;filter:drop-shadow(0 0 16px rgba(250,204,21,.7))}
+  .node-rect{stroke-width:2;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+  .node-title{
+    font-weight:900;font-size:10px;text-anchor:middle;pointer-events:none;
+    letter-spacing:2px;font-family:var(--font-title);
+  }
+  .node-sub{font-size:12px;text-anchor:middle;pointer-events:none;fill:var(--text-1);font-weight:700}
+  .node-hint{font-size:9px;text-anchor:middle;pointer-events:none;fill:var(--text-3);letter-spacing:1px;font-weight:700}
+  .edge{stroke:#5a5a8a;stroke-width:2.5;fill:none;marker-end:url(#arrow);cursor:pointer;transition:.15s}
+  .edge:hover{stroke:var(--neon-cyan);stroke-width:3.5;filter:drop-shadow(0 0 6px var(--neon-cyan))}
+  .edge.selected{stroke:var(--neon-pink);stroke-width:4;filter:drop-shadow(0 0 8px var(--neon-pink))}
+  .edge-label{
+    font-size:10px;fill:var(--neon-cyan);font-weight:700;pointer-events:none;
+    font-family:var(--font-body);letter-spacing:.5px;
+    paint-order:stroke;stroke:var(--bg-0);stroke-width:4px;stroke-linejoin:round;
+  }
+  .port{fill:var(--bg-1);stroke-width:2.5;cursor:crosshair;transition:.15s}
+  .port:hover{fill:var(--neon-cyan);transform:scale(1.2)}
+  .node-sel .node-rect{stroke:var(--neon-cyan)!important;stroke-width:3!important;
+    filter:drop-shadow(0 0 16px var(--neon-cyan))}
 
-  /* Props panel */
+  /* ============ PANEL PROPIEDADES ============ */
   #propsPanel{
     display:none;position:absolute;right:0;top:0;bottom:0;width:340px;
-    background:linear-gradient(180deg,#fff,#FAF5FF);
-    border-left:3px solid var(--line);box-shadow:-12px 0 32px rgba(139,92,246,.15);
-    z-index:30;padding:22px;overflow-y:auto;flex-direction:column;gap:16px;
+    background:linear-gradient(180deg,var(--bg-2),var(--bg-1));
+    border-left:2px solid var(--line);z-index:30;
+    padding:20px;overflow-y:auto;flex-direction:column;gap:16px;
+    box-shadow:-8px 0 30px rgba(0,0,0,.5);
   }
   #propsPanel.open{display:flex}
-  #propsPanel h3{font-family:var(--font-title);font-size:18px;color:var(--purple-dark)}
+  #propsPanel h3{
+    font-family:var(--font-title);font-size:14px;color:var(--neon-cyan);
+    text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:8px;
+  }
+  #propsPanel h3::before{
+    content:'';width:3px;height:16px;background:var(--neon-cyan);
+    box-shadow:0 0 10px var(--neon-cyan);border-radius:2px;
+  }
 
   .field{margin-bottom:14px}
   .field label{
-    display:block;font-size:13px;font-weight:800;margin-bottom:8px;
-    color:var(--purple-dark);font-family:var(--font-title);letter-spacing:.3px;
+    display:block;font-size:10px;font-weight:700;margin-bottom:8px;
+    color:var(--text-3);text-transform:uppercase;letter-spacing:2px;
+    font-family:var(--font-title);
   }
   .field input,.field textarea,.field select{
-    width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;
-    font-family:var(--font-body);font-size:14px;color:var(--ink);
-    background:#fff;transition:.15s;font-weight:600;
+    width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:10px;
+    font-family:var(--font-body);font-size:14px;color:var(--text-1);
+    background:var(--bg-1);transition:.15s;font-weight:600;letter-spacing:.3px;
   }
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+  .field input:focus,.field textarea:focus{
+    outline:none;border-color:var(--neon-cyan);
+    box-shadow:0 0 12px rgba(0,229,255,.25);
+  }
   .field textarea{min-height:80px;resize:vertical}
-  .answers-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
-  .answers-row input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600}
-  .answers-row input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
-  .answers-row .icon-btn{
-    background:linear-gradient(135deg,#FECACA,#FCA5A5);border-color:#F87171;color:#991B1B;padding:8px 11px;border-radius:12px;
+  .answers-row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+  .answers-row input{
+    flex:1;padding:9px 12px;border:2px solid var(--line);border-radius:8px;
+    font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.3px;
+    background:var(--bg-1);color:var(--text-1);
   }
+  .answers-row input:focus{outline:none;border-color:var(--neon-cyan);box-shadow:0 0 10px rgba(0,229,255,.2)}
+  .answers-row .icon-btn{
+    background:rgba(255,51,85,.15);border-color:var(--neon-red);color:var(--neon-red);
+    padding:7px 10px;border-radius:8px;
+  }
+  .answers-row .icon-btn:hover{background:var(--neon-red);color:#fff}
 
-  /* Scratch preview */
-  .pane-scroll{flex:1;overflow:auto;padding:32px}
+  /* ============ SCRATCH PREVIEW ============ */
+  .pane-scroll{flex:1;overflow:auto;padding:28px}
   .scratch-canvas{
-    background:#fff;border-radius:24px;padding:28px;
-    box-shadow:0 12px 32px rgba(139,92,246,.15);max-width:860px;margin:0 auto;
-    border:3px solid var(--line);
+    background:var(--bg-1);border-radius:var(--radius);padding:24px;
+    max-width:900px;margin:0 auto;border:2px solid var(--line);
+    box-shadow:0 12px 40px rgba(0,0,0,.5), inset 0 0 60px rgba(168,85,247,.04);
+    font-family:var(--font-mono);
   }
   .sb3-block{
-    border-radius:12px;padding:12px 16px;font-family:"Courier New",monospace;font-size:13px;color:#fff;
-    box-shadow:0 4px 0 rgba(0,0,0,.20), 0 8px 16px rgba(0,0,0,.10);margin:5px 0;
-    display:inline-block;white-space:pre-wrap;font-weight:700;letter-spacing:.2px;
+    border-radius:6px;padding:10px 14px;font-family:var(--font-mono);font-size:12px;
+    color:#fff;margin:4px 0;display:inline-block;white-space:pre-wrap;font-weight:700;
+    border:2px solid rgba(0,0,0,.3);box-shadow:0 3px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.15);
+    letter-spacing:.3px;
   }
-  .sb3-stack{display:flex;flex-direction:column;gap:3px}
-  .sb3-nest{
-    margin-left:28px;border-left:4px dashed #DDD6FE;padding-left:16px;
-    display:flex;flex-direction:column;gap:3px;margin-top:6px;
+  .sb3-stack{display:flex;flex-direction:column;gap:2px}
+  .sb3-nest{margin-left:24px;border-left:3px solid rgba(168,85,247,.3);padding-left:14px;
+    display:flex;flex-direction:column;gap:2px;margin-top:4px}
+
+  /* ============ EDITOR SCRATCH ============ */
+  .scratch-editor{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  .scratch-editor h3{
+    font-family:var(--font-title);font-size:16px;color:var(--neon-cyan);
+    text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:10px;
+  }
+  .scratch-editor h3::before{
+    content:'';width:4px;height:20px;background:var(--neon-cyan);
+    box-shadow:0 0 10px var(--neon-cyan);border-radius:2px;
+  }
+  .scratch-editor textarea{
+    width:100%;min-height:400px;padding:18px;border:2px solid var(--line);
+    border-radius:12px;background:var(--bg-1);color:var(--neon-green);
+    font-family:var(--font-mono);font-size:13px;font-weight:600;line-height:1.6;
+    resize:vertical;letter-spacing:.3px;
+  }
+  .scratch-editor textarea:focus{
+    outline:none;border-color:var(--neon-green);
+    box-shadow:0 0 20px rgba(34,255,136,.2);
+  }
+  .scratch-editor-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .scratch-editor .help{
+    background:rgba(0,229,255,.05);border:2px solid rgba(0,229,255,.2);
+    border-radius:10px;padding:14px 18px;font-size:12px;color:var(--text-2);
+    line-height:1.7;letter-spacing:.3px;
+  }
+  .scratch-editor .help b{color:var(--neon-cyan);font-family:var(--font-title);letter-spacing:1px}
+  .scratch-editor .help code{
+    background:var(--bg-3);padding:2px 8px;border-radius:5px;
+    color:var(--neon-yellow);font-family:var(--font-mono);font-size:11px;
   }
 
-  /* Test chat */
+  /* ============ TEST CHAT ============ */
   .test-chat{max-width:720px;margin:0 auto}
   .chat-msg{
-    padding:16px 22px;border-radius:22px;margin-bottom:12px;max-width:80%;
-    animation:fade .3s ease-out;word-wrap:break-word;font-size:15px;font-weight:600;
+    padding:14px 20px;border-radius:12px;margin-bottom:12px;max-width:80%;
+    animation:slideIn .25s ease-out;word-wrap:break-word;font-size:15px;
+    font-weight:600;letter-spacing:.3px;
   }
   .chat-bot{
-    background:#fff;box-shadow:0 8px 24px rgba(139,92,246,.12);
-    border-top-left-radius:6px;border:3px solid var(--line);
+    background:var(--bg-2);border:2px solid var(--line);border-left:3px solid var(--neon-cyan);
+    color:var(--text-1);box-shadow:0 4px 16px rgba(0,0,0,.3);
   }
   .chat-user{
-    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;
-    margin-left:auto;border-top-right-radius:6px;
-    box-shadow:0 8px 24px rgba(236,72,153,.30);
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));color:#fff;
+    margin-left:auto;border-right:3px solid var(--neon-pink);
+    box-shadow:0 4px 16px rgba(255,46,136,.3);
   }
-  .test-options{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px}
+  @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .test-options{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
   .opt-btn{
-    background:#fff;border:3px solid var(--purple);color:var(--purple-dark);
-    padding:14px 22px;font-weight:800;border-radius:18px;font-family:var(--font-title);font-size:15px;
-    box-shadow:0 6px 16px rgba(139,92,246,.15);
+    background:var(--bg-2);border:2px solid var(--neon-purple);color:var(--neon-purple);
+    padding:12px 20px;font-weight:700;border-radius:10px;font-family:var(--font-body);
+    font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    box-shadow:0 0 10px rgba(168,85,247,.2);
   }
   .opt-btn:hover{
-    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;
-    border-color:transparent;transform:translateY(-3px) scale(1.03);
-    box-shadow:0 12px 28px rgba(236,72,153,.40);
+    background:var(--neon-purple);color:#fff;transform:translateY(-2px);
+    box-shadow:0 0 20px var(--neon-purple);
   }
-  .result-card{
-    background:linear-gradient(135deg,#14B8A6,#38BDF8);color:#fff;padding:36px;
-    border-radius:26px;text-align:center;font-size:24px;font-weight:800;
-    box-shadow:0 20px 48px rgba(20,184,166,.40);margin:20px 0;font-family:var(--font-title);
-    animation:pop .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
-  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .progress{height:10px;background:#E9D5FF;border-radius:99px;overflow:hidden;margin-bottom:18px}
-  .progress > div{height:100%;background:linear-gradient(90deg,#EC4899,#8B5CF6,#38BDF8);transition:width .4s;border-radius:99px}
 
-  /* Toast */
+  .result-card{
+    background:linear-gradient(135deg,var(--neon-green),var(--neon-cyan));color:var(--bg-0);
+    padding:32px;border-radius:16px;text-align:center;font-size:22px;font-weight:900;
+    box-shadow:0 0 40px rgba(34,255,136,.5);margin:20px 0;
+    font-family:var(--font-title);letter-spacing:2px;text-transform:uppercase;
+    animation:popIn .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+  .progress{height:8px;background:var(--bg-2);border-radius:99px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line)}
+  .progress > div{
+    height:100%;background:linear-gradient(90deg,var(--neon-pink),var(--neon-purple),var(--neon-cyan));
+    transition:width .4s;box-shadow:0 0 10px var(--neon-cyan);
+  }
+
+  /* ============ TOAST ============ */
   .toast{
-    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(140%);
-    background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff;padding:16px 26px;
-    border-radius:18px;box-shadow:0 12px 40px rgba(236,72,153,.40);
-    transition:.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);z-index:100;max-width:90vw;
-    font-weight:800;font-size:15px;font-family:var(--font-title);
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140%);
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));color:#fff;
+    padding:14px 24px;border-radius:10px;z-index:100;max-width:90vw;
+    font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    box-shadow:0 0 30px rgba(255,46,136,.5), 0 8px 24px rgba(0,0,0,.5);
+    transition:.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border:2px solid rgba(255,255,255,.2);
   }
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .toast.error{background:linear-gradient(135deg,#F87171,#EC4899)}
-  .toast.ok{background:linear-gradient(135deg,#14B8A6,#38BDF8)}
+  .toast.error{background:linear-gradient(135deg,var(--neon-red),#cc1144);box-shadow:0 0 30px rgba(255,51,85,.5), 0 8px 24px rgba(0,0,0,.5)}
+  .toast.ok{background:linear-gradient(135deg,var(--neon-green),var(--neon-cyan));color:var(--bg-0);box-shadow:0 0 30px rgba(34,255,136,.5), 0 8px 24px rgba(0,0,0,.5)}
 
   .validation-list{
-    font-size:14px;color:var(--muted);padding:16px 22px;background:#fff;
-    border-radius:18px;margin:0 20px 10px;line-height:1.8;border:3px solid var(--line);
-    font-weight:600;
+    font-size:12px;color:var(--text-2);padding:14px 20px;background:var(--bg-2);
+    border-radius:10px;margin:0 16px 10px;line-height:1.8;border:2px solid var(--line);
+    letter-spacing:.5px;
   }
-  .validation-list strong{color:var(--ink);font-family:var(--font-title)}
+  .validation-list strong{color:var(--text-1);font-family:var(--font-title);letter-spacing:1px}
+
+  /* ============ MENU EXPORT ============ */
+  #exportMenu{
+    background:var(--bg-2)!important;border:2px solid var(--line)!important;
+    border-radius:12px!important;box-shadow:0 12px 40px rgba(0,0,0,.6)!important;
+  }
+  #exportMenu .btn{
+    font-family:var(--font-body);font-size:12px;letter-spacing:1px;
+    color:var(--text-1);border:none;border-radius:8px;padding:10px 14px;
+    text-transform:uppercase;font-weight:700;text-align:left;width:100%;
+    margin-bottom:2px;
+  }
+  #exportMenu .btn:hover{background:rgba(0,229,255,.1);color:var(--neon-cyan)}
 
   @media(max-width:820px){
-    .hero h1{font-size:36px}
-    .logo-text{font-size:32px}
-    .sidebar{width:170px;padding:12px}
-    .add-node{padding:10px;font-size:12px}
+    .hero h1{font-size:32px}
+    .logo-text{font-size:24px}
+    .logo-mark{width:44px;height:44px}
+    .sidebar{width:160px;padding:10px}
+    .add-node{padding:9px;font-size:11px}
     .topbar .save-status{display:none}
-    #propsPanel{width:100%;max-width:360px}
+    #propsPanel{width:100%;max-width:340px}
   }
 </style>
 </head>
@@ -338,10 +473,12 @@
 <div id="home">
   <div class="logo-bar">
     <div class="logo">
-      <span class="logo-emoji">🚀</span>
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
       <div>
-        <div class="logo-text">MireLab</div>
-        <div class="logo-sub">Crea, decide y programa</div>
+        <div class="logo-text">MIRELAB</div>
+        <div class="logo-sub">Crea · Decide · Programa</div>
       </div>
     </div>
   </div>
@@ -349,20 +486,30 @@
   <div class="hero">
     <div class="hero-content">
       <div>
-        <h1>¡Crea tu chatbot<br>de decisiones! 🎮</h1>
-        <p>Diseña árboles de decisiones visualmente y conviértelos en código Scratch. ¡Aprende a programar jugando!</p>
+        <h1>Construye tu <span class="accent">chatbot</span><br>de decisiones</h1>
+        <p>Diseña árboles de decisión visualmente y conviértelos en código Scratch funcional. Aprende a programar jugando.</p>
         <br>
-        <button class="btn btn-primary" id="btnNew">✨ + Crear nuevo árbol</button>
+        <button class="btn btn-primary" id="btnNew">+ Crear nuevo árbol</button>
       </div>
-      <div class="hero-emojis">🌳🎯</div>
+      <div class="hero-visual">
+        <div class="panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3" fill="var(--neon-cyan)"/></svg>
+        </div>
+        <div class="panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--neon-pink)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        </div>
+        <div class="panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+      </div>
     </div>
   </div>
 
-  <h2 class="section-title">🎮 Mis proyectos</h2>
+  <h2 class="section-title">Mis proyectos</h2>
   <div id="projectsGrid" class="projects-grid"></div>
-  <div class="import-row">
-    <label class="btn btn-soft" style="display:inline-block;cursor:pointer">📥 Importar proyecto
-      <input type="file" id="importInput" accept=".json,.decisionlab" style="display:none">
+  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+    <label class="btn btn-soft" style="display:inline-block;cursor:pointer">Importar proyecto
+      <input type="file" id="importInput" accept=".json,.mirelab" style="display:none">
     </label>
   </div>
 </div>
@@ -370,46 +517,46 @@
 <!-- ============ EDITOR ============ -->
 <div id="editor">
   <div class="topbar">
-    <button class="icon-btn" id="btnHome" title="Volver">🏠</button>
+    <button class="icon-btn" id="btnHome" title="Volver">←</button>
     <input id="projectName" placeholder="Mi proyecto" />
     <span class="save-status" id="saveStatus">Sin cambios</span>
     <div class="spacer"></div>
     <button class="icon-btn" id="btnUndo" title="Deshacer (Ctrl+Z)">↶</button>
     <button class="icon-btn" id="btnRedo" title="Rehacer (Ctrl+Y)">↷</button>
-    <button class="btn btn-soft" id="btnValidate">✔ Validar</button>
-    <button class="btn btn-soft" id="btnSave">💾 Guardar</button>
+    <button class="btn btn-soft" id="btnValidate">Validar</button>
+    <button class="btn btn-soft" id="btnSave">Guardar</button>
     <div style="position:relative">
-      <button class="btn btn-primary" id="btnExportMenu">⬇ Exportar</button>
-      <div id="exportMenu" style="display:none;position:absolute;right:0;top:110%;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(139,92,246,.20);padding:8px;z-index:20;min-width:260px">
-        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="json">💾 Proyecto (.json)</button>
-        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="png">🖼 Árbol (.png)</button>
-        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="pdf">📄 Árbol (.pdf)</button>
-        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none;margin-bottom:4px" data-exp="txt">🧩 Lógica (.txt)</button>
-        <button class="btn btn-ghost" style="width:100%;text-align:left;border:none" data-exp="sb3">🐱 Proyecto Scratch (.sb3)</button>
+      <button class="btn btn-primary" id="btnExportMenu">Exportar</button>
+      <div id="exportMenu" style="display:none;position:absolute;right:0;top:110%;padding:6px;z-index:20;min-width:240px">
+        <button class="btn" data-exp="json">Proyecto (.json)</button>
+        <button class="btn" data-exp="png">Árbol (.png)</button>
+        <button class="btn" data-exp="pdf">Árbol (.pdf)</button>
+        <button class="btn" data-exp="txt">Lógica (.txt)</button>
+        <button class="btn" data-exp="sb3">Proyecto Scratch (.sb3)</button>
       </div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-tab="tree">🌳 Mi árbol</button>
-    <button class="tab" data-tab="scratch">🧩 Código Scratch</button>
-    <button class="tab" data-tab="test">▶️ Probar mi árbol</button>
+    <button class="tab active" data-tab="tree">Mi árbol</button>
+    <button class="tab" data-tab="scratch">Código Scratch</button>
+    <button class="tab" data-tab="test">Probar mi árbol</button>
   </div>
 
   <div class="workspace active" data-ws="tree">
     <aside class="sidebar">
-      <h4>⚡ Insertar nodo</h4>
-      <button class="add-node" data-add="start"><span class="dot" style="background:#14B8A6"></span>🟢 Inicio</button>
-      <button class="add-node" data-add="question"><span class="dot" style="background:#8B5CF6"></span>🟣 Pregunta</button>
-      <button class="add-node" data-add="condition"><span class="dot" style="background:#FACC15"></span>🟡 Condición</button>
-      <button class="add-node" data-add="result"><span class="dot" style="background:#F87171"></span>🔴 Resultado</button>
-      <h4 style="margin-top:14px">🛠 Acciones</h4>
-      <button class="add-node" id="btnAutoLayout"><span>🪄</span>Auto-organizar</button>
-      <button class="add-node" id="btnDeleteSel" style="color:var(--coral)"><span>🗑</span>Eliminar</button>
+      <h4>Insertar</h4>
+      <button class="add-node" data-add="start"><span class="dot node-start-dot"></span>Inicio</button>
+      <button class="add-node" data-add="question"><span class="dot node-question-dot"></span>Pregunta</button>
+      <button class="add-node" data-add="condition"><span class="dot node-condition-dot"></span>Condición</button>
+      <button class="add-node" data-add="result"><span class="dot node-result-dot"></span>Resultado</button>
+      <h4 style="margin-top:14px">Acciones</h4>
+      <button class="add-node" id="btnAutoLayout">Auto-organizar</button>
+      <button class="add-node" id="btnDeleteSel" style="color:var(--neon-red);border-color:var(--neon-red)">Eliminar</button>
       <p class="tip">
         <b>Clic</b> → seleccionar<br>
         <b>Clic de nuevo</b> → editar<br>
-        <b>Arrastrar</b> → mover nodo<br>
+        <b>Arrastrar</b> → mover<br>
         <b>Círculo inferior</b> → conectar<br>
         <b>Delete</b> → eliminar
       </p>
@@ -417,15 +564,15 @@
     <div class="canvas-wrap" id="canvasWrap">
       <svg id="treeCanvas"></svg>
       <div class="toolbar-float">
-        <button id="zoomIn" title="Acercar">＋</button>
-        <button id="zoomOut" title="Alejar">－</button>
+        <button id="zoomIn" title="Acercar">+</button>
+        <button id="zoomOut" title="Alejar">−</button>
         <button id="zoomReset" title="Restablecer">⌖</button>
       </div>
 
       <div id="propsPanel">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <h3 id="propsTitle">✏ Editar nodo</h3>
-          <button class="icon-btn" id="propsClose">✕</button>
+          <h3 id="propsTitle">Editar nodo</h3>
+          <button class="icon-btn" id="propsClose">×</button>
         </div>
         <div class="field" style="margin:0">
           <label>Texto</label>
@@ -435,22 +582,51 @@
           <div class="field" style="margin:0">
             <label>Respuestas</label>
             <div id="propsAnswers"></div>
-            <button class="btn btn-soft" id="propsAddAns" style="margin-top:8px;font-size:13px;padding:10px 14px;width:100%">+ Añadir respuesta</button>
+            <button class="btn btn-soft" id="propsAddAns" style="margin-top:8px;font-size:12px;padding:9px 14px;width:100%">+ Añadir respuesta</button>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:auto">
-          <button class="btn btn-primary" id="propsSave">💾 Guardar cambios</button>
-          <button class="btn btn-danger" id="propsDelete">🗑 Eliminar nodo</button>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
+          <button class="btn btn-primary" id="propsSave">Guardar cambios</button>
+          <button class="btn btn-danger" id="propsDelete">Eliminar nodo</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- SCRATCH TAB -->
   <div class="workspace" data-ws="scratch">
     <div class="pane-scroll">
-      <div class="scratch-canvas" id="scratchCanvas"></div>
-      <p style="text-align:center;color:var(--muted);font-size:14px;margin-top:20px;font-weight:600">
-        🐱 Para abrir en Scratch: descarga el archivo <b>.sb3</b> con el botón Exportar, entra a scratch.mit.edu → Crear → Archivo → Cargar desde tu computadora.
+      <div class="scratch-editor">
+        <h3>Editor de código Scratch</h3>
+        <div class="help">
+          <b>Instrucciones:</b> Edita el código de abajo con la sintaxis de MireLab.
+          Cada línea sigue el formato <code>PREGUNTA: texto | op1 | op2 | op3</code> para preguntas,
+          <code>RESULTADO: texto</code> para resultados, y <code>INICIO</code> al principio.
+          <br><br>
+          <b>Sintaxis:</b><br>
+          <code>INICIO</code> → Primer nodo (obligatorio)<br>
+          <code>PREGUNTA: ¿Pregunta? | opción 1 | opción 2 | opción 3</code><br>
+          <code>→ opción 1: RESULTADO: texto</code> (indica a dónde va cada opción)<br>
+          <code>RESULTADO: texto final</code><br>
+          <code>CONDICION: ¿Condición? | verdadero | falso</code>
+        </div>
+        <textarea id="scratchEditor" spellcheck="false" placeholder="INICIO
+PREGUNTA: ¿Qué género de película prefieres? | Animación | Acción | Comedia
+→ Animación: RESULTADO: Zootopia
+→ Acción: RESULTADO: Los Vengadores
+→ Comedia: RESULTADO: Mi pobre angelito"></textarea>
+        <div class="scratch-editor-actions">
+          <button class="btn btn-primary" id="btnGenerateTree">Generar árbol desde código</button>
+          <button class="btn btn-soft" id="btnLoadFromTree">Cargar desde mi árbol</button>
+          <button class="btn btn-ghost" id="btnClearCode">Limpiar</button>
+        </div>
+      </div>
+      <div style="margin-top:28px">
+        <h3 style="font-family:var(--font-title);font-size:14px;color:var(--neon-cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;text-align:center">Vista previa del código generado</h3>
+        <div class="scratch-canvas" id="scratchCanvas"></div>
+      </div>
+      <p style="text-align:center;color:var(--text-3);font-size:12px;margin-top:20px;letter-spacing:1px">
+        Para abrir en Scratch: descarga el archivo .sb3 con el botón Exportar, entra a scratch.mit.edu → Crear → Archivo → Cargar desde tu computadora.
       </p>
     </div>
   </div>
@@ -471,22 +647,16 @@
    STATE
    ===================================================================== */
 const COLORS = {
-  start:{fill:'#D1FAE5',stroke:'#14B8A6',title:'#065F46',emoji:'🟢'},
-  question:{fill:'#EDE9FE',stroke:'#8B5CF6',title:'#5B21B6',emoji:'🟣'},
-  condition:{fill:'#FEF3C7',stroke:'#FACC15',title:'#92400E',emoji:'🟡'},
-  result:{fill:'#FEE2E2',stroke:'#F87171',title:'#991B1B',emoji:'🔴'}
+  start:{fill:'#0f2a1a',stroke:'#22ff88',title:'#22ff88',emoji:''},
+  question:{fill:'#1a0f2a',stroke:'#a855f7',title:'#c084fc',emoji:''},
+  condition:{fill:'#2a2510',stroke:'#ffcc00',title:'#ffcc00',emoji:''},
+  result:{fill:'#2a0f15',stroke:'#ff3355',title:'#ff3355',emoji:''}
 };
 
 function newTree(){
   return {
     nodes:[
-      {id:'start', type:'start', text:'Inicio', x:60, y:220, answers:[]},
-      {id:'q1', type:'question', text:'¿Qué género de película prefieres?',
-       x:340, y:220, answers:[
-         {id:'a1', text:'Animación', to:null},
-         {id:'a2', text:'Acción', to:null},
-         {id:'a3', text:'Comedia', to:null}
-       ]}
+      {id:'start', type:'start', text:'Inicio', x:80, y:260, answers:[]}
     ],
     connections:[]
   };
@@ -513,7 +683,7 @@ const SVG_NS_STR = 'http://www.w3.org/2000/svg';
 /* =====================================================================
    PERSISTENCE
    ===================================================================== */
-const LS_KEY = 'mirelab_projects_v1';
+const LS_KEY = 'mirelab_projects_v2';
 function loadProjects(){
   try{ return JSON.parse(localStorage.getItem(LS_KEY)) || []; }catch{ return []; }
 }
@@ -529,8 +699,8 @@ function saveProject(silent){
   };
   if(idx>=0) list[idx]=proj; else list.unshift(proj);
   persistProjects(list);
-  if(!silent) setSaveStatus('Guardado ✔', true);
-  if(!silent) toast('¡Proyecto guardado! 💾','ok');
+  if(!silent) setSaveStatus('Guardado', true);
+  if(!silent) toast('Proyecto guardado','ok');
 }
 function setSaveStatus(txt, saved){
   const el = $('#saveStatus');
@@ -549,8 +719,8 @@ function snapshot(){
   state.historyIdx = state.history.length-1;
   setSaveStatus('Cambios sin guardar');
 }
-function undo(){ if(state.historyIdx>0){ state.historyIdx--; applyHistory(); toast('Deshecho ↶'); } }
-function redo(){ if(state.historyIdx<state.history.length-1){ state.historyIdx++; applyHistory(); toast('Rehecho ↷'); } }
+function undo(){ if(state.historyIdx>0){ state.historyIdx--; applyHistory(); toast('Deshecho'); } }
+function redo(){ if(state.historyIdx<state.history.length-1){ state.historyIdx++; applyHistory(); toast('Rehecho'); } }
 function applyHistory(){
   state.tree = JSON.parse(state.history[state.historyIdx]);
   state.selected={node:null,edge:null};
@@ -592,7 +762,7 @@ function renderTree(){
 
   const defs = document.createElementNS(SVG_NS,'defs');
   defs.innerHTML = `<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
-    <path d="M0,0 L10,4 L0,8 Z" fill="#C4B5FD"/></marker>`;
+    <path d="M0,0 L10,4 L0,8 Z" fill="#5a5a8a"/></marker>`;
   svg.appendChild(defs);
 
   const g = document.createElementNS(SVG_NS,'g');
@@ -640,17 +810,11 @@ function renderTree(){
     rect.setAttribute('width',NODE_W); rect.setAttribute('height',NODE_H);
     rect.setAttribute('class','node-rect');
     rect.setAttribute('fill',c.fill); rect.setAttribute('stroke',c.stroke);
-    rect.setAttribute('rx',18);
+    rect.setAttribute('rx',12);
     nodeG.appendChild(rect);
 
-    const emoji = document.createElementNS(SVG_NS,'text');
-    emoji.setAttribute('x',16); emoji.setAttribute('y',30);
-    emoji.setAttribute('class','node-emoji');
-    emoji.textContent = c.emoji;
-    nodeG.appendChild(emoji);
-
     const title = document.createElementNS(SVG_NS,'text');
-    title.setAttribute('x',NODE_W/2 + 8); title.setAttribute('y',26);
+    title.setAttribute('x',NODE_W/2); title.setAttribute('y',24);
     title.setAttribute('class','node-title');
     title.setAttribute('fill',c.title);
     title.textContent = {start:'INICIO',question:'PREGUNTA',condition:'CONDICIÓN',result:'RESULTADO'}[node.type];
@@ -666,7 +830,7 @@ function renderTree(){
       const hint = document.createElementNS(SVG_NS,'text');
       hint.setAttribute('x',NODE_W/2); hint.setAttribute('y',NODE_H-10);
       hint.setAttribute('class','node-hint');
-      hint.textContent = '👆 clic de nuevo para editar';
+      hint.textContent = 'CLIC PARA EDITAR';
       nodeG.appendChild(hint);
     }
 
@@ -677,18 +841,18 @@ function renderTree(){
         const px = (NODE_W/(n+1))*(i+1);
         const port = document.createElementNS(SVG_NS,'circle');
         port.setAttribute('cx',px); port.setAttribute('cy',NODE_H);
-        port.setAttribute('r',9);
+        port.setAttribute('r',8);
         port.setAttribute('class','port');
         port.setAttribute('stroke', c.stroke);
         port.addEventListener('mousedown', e=>{ e.stopPropagation(); startConnect(node.id, ans.id); });
         nodeG.appendChild(port);
 
         const lbl = document.createElementNS(SVG_NS,'text');
-        lbl.setAttribute('x',px); lbl.setAttribute('y',NODE_H+24);
+        lbl.setAttribute('x',px); lbl.setAttribute('y',NODE_H+20);
         lbl.setAttribute('text-anchor','middle');
-        lbl.setAttribute('font-size','10');
-        lbl.setAttribute('font-weight','800');
-        lbl.setAttribute('fill','#666');
+        lbl.setAttribute('font-size','9');
+        lbl.setAttribute('font-weight','700');
+        lbl.setAttribute('fill',c.title);
         lbl.setAttribute('pointer-events','none');
         lbl.textContent = truncate(ans.text, 12);
         nodeG.appendChild(lbl);
@@ -696,7 +860,7 @@ function renderTree(){
     } else if(node.type==='start'){
       const port = document.createElementNS(SVG_NS,'circle');
       port.setAttribute('cx',NODE_W/2); port.setAttribute('cy',NODE_H);
-      port.setAttribute('r',9); port.setAttribute('class','port');
+      port.setAttribute('r',8); port.setAttribute('class','port');
       port.setAttribute('stroke', c.stroke);
       port.addEventListener('mousedown', e=>{ e.stopPropagation(); startConnect(node.id, null); });
       nodeG.appendChild(port);
@@ -704,11 +868,11 @@ function renderTree(){
 
     if(state.selected.node === node.id){
       const editBtn = document.createElementNS(SVG_NS,'g');
-      editBtn.setAttribute('transform', `translate(${NODE_W-36},8)`);
+      editBtn.setAttribute('transform', `translate(${NODE_W-34},8)`);
       editBtn.style.cursor = 'pointer';
       editBtn.innerHTML = `
-        <circle cx="12" cy="12" r="12" fill="#fff" stroke="${c.stroke}" stroke-width="3"/>
-        <text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="${c.stroke}">✏</text>`;
+        <circle cx="11" cy="11" r="11" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>
+        <text x="11" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="${c.title}">✎</text>`;
       editBtn.addEventListener('mousedown', e=>e.stopPropagation());
       editBtn.addEventListener('click', e=>{ e.stopPropagation(); openProps(node.id); });
       nodeG.appendChild(editBtn);
@@ -716,11 +880,11 @@ function renderTree(){
 
     if(state.selected.node === node.id && node.type !== 'start'){
       const delBtn = document.createElementNS(SVG_NS,'g');
-      delBtn.setAttribute('transform', `translate(${NODE_W-36},NODE_H-32)`);
+      delBtn.setAttribute('transform', `translate(${NODE_W-34},NODE_H-30)`);
       delBtn.style.cursor = 'pointer';
       delBtn.innerHTML = `
-        <circle cx="12" cy="12" r="12" fill="#fff" stroke="#F87171" stroke-width="3"/>
-        <text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#F87171">✕</text>`;
+        <circle cx="11" cy="11" r="11" fill="${c.fill}" stroke="#ff3355" stroke-width="2"/>
+        <text x="11" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#ff3355">×</text>`;
       delBtn.addEventListener('mousedown', e=>e.stopPropagation());
       delBtn.addEventListener('click', e=>{
         e.stopPropagation();
@@ -729,7 +893,7 @@ function renderTree(){
           closeProps();
           snapshot();
           renderAll();
-          toast('Nodo eliminado 🗑');
+          toast('Nodo eliminado');
         }
       });
       nodeG.appendChild(delBtn);
@@ -835,7 +999,7 @@ svg.addEventListener('mouseup', e=>{
       const ans = (src.answers||[]).find(a=>a.id===connectCtx.answerId);
       if(ans) ans.to = target.id;
       snapshot();
-      toast('¡Conexión creada! 🔗','ok');
+      toast('Conexión creada','ok');
     }
     connectCtx=null;
     renderAll();
@@ -865,9 +1029,9 @@ function openProps(nodeId){
   $('#propsPanel').classList.add('open');
 
   $('#propsTitle').textContent =
-    node.type==='question' ? '✏ Editar pregunta' :
-    node.type==='condition' ? '✏ Editar condición' :
-    node.type==='result' ? '✏ Editar resultado' : '✏ Editar inicio';
+    node.type==='question' ? 'Editar pregunta' :
+    node.type==='condition' ? 'Editar condición' :
+    node.type==='result' ? 'Editar resultado' : 'Editar inicio';
 
   const textEl = $('#propsText');
   textEl.value = node.text || '';
@@ -881,12 +1045,12 @@ function openProps(nodeId){
     (node.answers||[]).forEach(a=>{
       const row = document.createElement('div');
       row.className = 'answers-row';
-      row.innerHTML = `<input value="${escapeHtml(a.text)}" /><button class="icon-btn">✕</button>`;
+      row.innerHTML = `<input value="${escapeHtml(a.text)}" /><button class="icon-btn">×</button>`;
       const inp = row.querySelector('input');
       inp.addEventListener('input', e=>{ a.text = e.target.value; renderTree(); });
       row.querySelector('button').onclick = ()=>{
         if((node.answers||[]).length <= 2){
-          toast('Mínimo 2 respuestas 🤔','error');
+          toast('Mínimo 2 respuestas','error');
           return;
         }
         node.answers = node.answers.filter(x=>x.id!==a.id);
@@ -906,7 +1070,7 @@ function closeProps(){
   state.propsNodeId = null;
 }
 $('#propsClose').onclick = ()=>{ if(state.propsNodeId){ snapshot(); renderAll(); } closeProps(); };
-$('#propsSave').onclick = ()=>{ if(!state.propsNodeId) return; snapshot(); renderAll(); toast('¡Guardado! ✅','ok'); closeProps(); };
+$('#propsSave').onclick = ()=>{ if(!state.propsNodeId) return; snapshot(); renderAll(); toast('Guardado','ok'); closeProps(); };
 $('#propsAddAns').onclick = ()=>{
   const node = nodeById(state.propsNodeId);
   if(!node) return;
@@ -917,11 +1081,11 @@ $('#propsAddAns').onclick = ()=>{
 $('#propsDelete').onclick = ()=>{
   const node = nodeById(state.propsNodeId);
   if(!node) return;
-  if(node.type==='start'){ toast('No puedes eliminar el inicio 🚫','error'); return; }
+  if(node.type==='start'){ toast('No puedes eliminar el inicio','error'); return; }
   if(!confirm('¿Eliminar este nodo y sus conexiones?')) return;
   removeNode(state.propsNodeId);
   snapshot(); closeProps(); renderAll();
-  toast('Nodo eliminado 🗑');
+  toast('Nodo eliminado');
 };
 
 function escapeHtml(t){
@@ -935,32 +1099,32 @@ $$('.add-node[data-add]').forEach(b=>{
   b.onclick = ()=>{
     const type = b.dataset.add;
     if(type==='start' && state.tree.nodes.some(n=>n.type==='start')){
-      toast('Solo puede haber un inicio 🚫','error'); return;
+      toast('Solo puede haber un inicio','error'); return;
     }
     const id = uid(type.slice(0,1));
     const base = {
       id, type,
-      text: type==='question' ? '¿Nueva pregunta?'
-          : type==='condition' ? '¿Condición verdadera?'
-          : type==='result' ? 'Resultado final'
+      text: type==='question' ? 'Nueva pregunta'
+          : type==='condition' ? 'Nueva condición'
+          : type==='result' ? 'Nuevo resultado'
           : 'Inicio',
       x: 200+Math.random()*200, y: 150+Math.random()*150,
       answers: (type==='question'||type==='condition')
-        ? [{id:uid('a'),text:'Opción A',to:null},{id:uid('a'),text:'Opción B',to:null}]
+        ? [{id:uid('a'),text:'Opción 1',to:null},{id:uid('a'),text:'Opción 2',to:null}]
         : []
     };
     state.tree.nodes.push(base);
     state.selected={node:id,edge:null};
     snapshot();
     renderAll();
-    toast('¡Nodo añadido! 🎉','ok');
+    toast('Nodo añadido','ok');
   };
 });
 
 $('#btnDeleteSel').onclick = ()=>{
   if(state.selected.node){
     const n = nodeById(state.selected.node);
-    if(n && n.type==='start'){ toast('No puedes eliminar el inicio 🚫','error'); return; }
+    if(n && n.type==='start'){ toast('No puedes eliminar el inicio','error'); return; }
     if(!confirm('¿Eliminar este nodo?')) return;
     removeNode(state.selected.node);
     state.selected={node:null,edge:null};
@@ -969,13 +1133,13 @@ $('#btnDeleteSel').onclick = ()=>{
     state.tree.connections = state.tree.connections.filter(c=>c.id!==state.selected.edge);
     state.selected={node:null,edge:null};
     snapshot(); renderAll();
-    toast('Conexión eliminada 🔗');
+    toast('Conexión eliminada');
   } else {
-    toast('Selecciona algo primero 👆','error');
+    toast('Selecciona algo primero','error');
   }
 };
 
-$('#btnAutoLayout').onclick = ()=>{ autoLayout(); snapshot(); renderAll(); toast('¡Organizado! 🪄','ok'); };
+$('#btnAutoLayout').onclick = ()=>{ autoLayout(); snapshot(); renderAll(); toast('Organizado','ok'); };
 
 function autoLayout(){
   const start = state.tree.nodes.find(n=>n.type==='start');
@@ -1009,24 +1173,24 @@ function autoLayout(){
 }
 
 /* =====================================================================
-   SCRATCH CODE (vista previa)
+   SCRATCH PREVIEW
    ===================================================================== */
 function renderScratch(){
   const canvas = $('#scratchCanvas');
   const start = state.tree.nodes.find(n=>n.type==='start');
   if(!start){
-    canvas.innerHTML='<div class="empty"><span class="empty-emoji">🌱</span>Agrega un nodo inicial para generar el código.</div>';
+    canvas.innerHTML='<div class="empty">Agrega un nodo inicio para generar el código</div>';
     return;
   }
 
   function buildFromNode(node, visited){
-    if(!node) return scratchBlock('(sin conectar)', '#bbb');
-    if(visited.has(node.id)) return scratchBlock('(ciclo detectado) ⚠', '#F87171');
+    if(!node) return scratchBlock('(sin conectar)', '#666');
+    if(visited.has(node.id)) return scratchBlock('(ciclo detectado)', '#ff3355');
     const v = new Set(visited); v.add(node.id);
 
     if(node.type==='result'){
-      return scratchBlock(`decir "${node.text || '(vacío)'}"`, '#9966FF')
-        + scratchBlock('detener este script 🛑', '#F87171');
+      return scratchBlock(`DECIR "${node.text || '(vacío)'}"`, '#9966FF')
+        + scratchBlock('DETENER ESTE SCRIPT', '#ff3355');
     }
 
     if(node.type==='question'){
@@ -1034,13 +1198,13 @@ function renderScratch(){
       const menuTxt = node.text + '\n' +
         answers.map((a,i) => `${i+1}) ${a.text}`).join('\n') +
         '\n\nEscribe el número:';
-      let html = scratchBlock(`preguntar "${menuTxt}" y esperar`, '#4C97FF');
+      let html = scratchBlock(`PREGUNTAR "${menuTxt}" Y ESPERAR`, '#4C97FF');
       if(answers.length === 0) return html;
       answers.forEach((a,i)=>{
         const conn = state.tree.connections.find(c=>c.from===node.id && c.answerId===a.id);
-        const branchLabel = `<div style="font-size:12px;color:#8B5CF6;margin-bottom:6px;font-weight:800">si respuesta = "${i+1}" (${escapeHtml(a.text)}):</div>`;
+        const branchLabel = `<div style="font-size:11px;color:var(--neon-cyan);margin-bottom:4px;font-family:var(--font-title);font-weight:700;letter-spacing:1px">SI RESPUESTA = "${i+1}" (${escapeHtml(a.text)}):</div>`;
         if(!conn){
-          html += `<div class="sb3-nest">${branchLabel}<div class="sb3-block" style="background:#bbb">(sin conectar)</div></div>`;
+          html += `<div class="sb3-nest">${branchLabel}<div class="sb3-block" style="background:#333">(sin conectar)</div></div>`;
           return;
         }
         html += `<div class="sb3-nest">${branchLabel}${buildFromNode(nodeById(conn.to), v)}</div>`;
@@ -1049,11 +1213,11 @@ function renderScratch(){
     }
 
     if(node.type==='condition'){
-      let html = scratchBlock(`si ${node.text || '(condición)'} entonces`, '#F59E0B');
+      let html = scratchBlock(`SI ${node.text || '(condición)'} ENTONCES`, '#FFAB19');
       const conns = state.tree.connections.filter(c=>c.from===node.id);
       if(conns.length === 0) return html;
       conns.forEach((c,i)=>{
-        const label = `<div style="font-size:12px;color:#8B5CF6;margin-bottom:6px;font-weight:800">${i===0?'✔ verdadero':'✖ falso'}:</div>`;
+        const label = `<div style="font-size:11px;color:var(--neon-cyan);margin-bottom:4px;font-family:var(--font-title);font-weight:700;letter-spacing:1px">${i===0?'VERDADERO':'FALSO'}:</div>`;
         html += `<div class="sb3-nest">${label}${buildFromNode(nodeById(c.to), v)}</div>`;
       });
       return html;
@@ -1064,8 +1228,8 @@ function renderScratch(){
   function buildFromStart(startNode){
     const conns = state.tree.connections.filter(c=>c.from===startNode.id);
     if(conns.length === 0){
-      return `<div class="sb3-nest"><div style="font-size:14px;color:#F87171;font-weight:800">
-        ⚠ Conecta el nodo INICIO a una pregunta para generar el código.
+      return `<div class="sb3-nest"><div style="font-size:12px;color:var(--neon-red);font-weight:700">
+        Conecta el INICIO a una pregunta para generar el código
       </div></div>`;
     }
     let html = '';
@@ -1076,8 +1240,8 @@ function renderScratch(){
   }
 
   canvas.innerHTML = `<div class="sb3-stack">
-    <div class="sb3-block" style="background:linear-gradient(135deg,#F59E0B,#D97706);border-radius:18px 18px 10px 10px;font-weight:800;font-size:14px">
-      ⚑ al presionar bandera verde
+    <div class="sb3-block" style="background:linear-gradient(135deg,#F59E0B,#D97706);border-radius:12px 12px 6px 6px;font-weight:900">
+      AL PRESIONAR BANDERA VERDE
     </div>
     ${buildFromStart(start)}
   </div>`;
@@ -1088,12 +1252,225 @@ function scratchBlock(text, color){
 }
 
 /* =====================================================================
+   EDITOR DE CÓDIGO → ÁRBOL (nueva funcionalidad)
+   ===================================================================== */
+function treeToCode(tree){
+  const start = tree.nodes.find(n=>n.type==='start');
+  if(!start) return '';
+  const lines = ['INICIO'];
+  const visited = new Set();
+  function walk(node, prefix){
+    if(!node || visited.has(node.id)) return;
+    visited.add(node.id);
+    if(node.type==='question'){
+      const opts = (node.answers||[]).map(a=>a.text).join(' | ');
+      lines.push(`${prefix}PREGUNTA: ${node.text} | ${opts}`);
+      (node.answers||[]).forEach(a=>{
+        const conn = tree.connections.find(c=>c.from===node.id && c.answerId===a.id);
+        if(!conn) return;
+        const target = nodeById(conn.to);
+        if(!target) return;
+        const indent = '  '.repeat(prefix.length/2 + 1);
+        const targetMarker = `→ ${a.text}: `;
+        if(target.type==='result'){
+          lines.push(`${prefix}  ${targetMarker}RESULTADO: ${target.text}`);
+        } else if(target.type==='question'){
+          lines.push(`${prefix}  ${targetMarker}PREGUNTA: ${target.text} | ${(target.answers||[]).map(x=>x.text).join(' | ')}`);
+          (target.answers||[]).forEach(ta=>{
+            const tc = tree.connections.find(c=>c.from===target.id && c.answerId===ta.id);
+            if(!tc) return;
+            const tt = nodeById(tc.to);
+            if(!tt) return;
+            if(tt.type==='result'){
+              lines.push(`${prefix}      → ${ta.text}: RESULTADO: ${tt.text}`);
+            } else if(tt.type==='question'){
+              lines.push(`${prefix}      → ${ta.text}: PREGUNTA: ${tt.text} | ${(tt.answers||[]).map(x=>x.text).join(' | ')}`);
+              (tt.answers||[]).forEach(xa=>{
+                const xc = tree.connections.find(c=>c.from===tt.id && c.answerId===xa.id);
+                if(!xc) return;
+                const xt = nodeById(xc.to);
+                if(!xt) return;
+                if(xt.type==='result'){
+                  lines.push(`${prefix}          → ${xa.text}: RESULTADO: ${xt.text}`);
+                }
+              });
+            }
+          });
+        }
+      });
+    }
+  }
+  walk(start, '');
+  return lines.join('\n');
+}
+
+function codeToTree(code){
+  const lines = code.split('\n').map(l=>l.trim()).filter(l=>l && !l.startsWith('#'));
+  if(lines.length === 0) throw new Error('El código está vacío');
+
+  const nodes = [];
+  const connections = [];
+  let startId = null;
+
+  // Detectar INICIO
+  if(lines[0].toUpperCase() === 'INICIO'){
+    startId = 'start';
+    nodes.push({id:'start', type:'start', text:'Inicio', x:80, y:260, answers:[]});
+  } else {
+    throw new Error('El código debe empezar con INICIO');
+  }
+
+  const tempNodes = new Map();
+  let lastQuestionNode = null;
+  let lastQuestionId = null;
+
+  for(let i = 1; i < lines.length; i++){
+    const line = lines[i];
+    const upper = line.toUpperCase();
+
+    // Pregunta con indentación
+    const indentMatch = line.match(/^(\s*)/);
+    const indent = indentMatch ? indentMatch[1].length : 0;
+
+    if(upper.startsWith('PREGUNTA:')){
+      const content = line.substring(9).trim();
+      const parts = content.split('|').map(s=>s.trim()).filter(s=>s);
+      if(parts.length < 2) throw new Error(`Línea ${i+1}: La pregunta debe tener al menos 2 opciones separadas por |`);
+      const questionText = parts[0];
+      const options = parts.slice(1);
+
+      const qId = uid('q');
+      const answers = options.map((opt, idx) => ({
+        id: uid('a'),
+        text: opt,
+        to: null
+      }));
+
+      const x = 80 + (indent * 60) + (tempNodes.size * 260);
+      const y = 100 + tempNodes.size * 150;
+
+      const qNode = {
+        id: qId, type: 'question', text: questionText,
+        x, y, answers
+      };
+      nodes.push(qNode);
+      tempNodes.set(qId, qNode);
+
+      if(indent === 0){
+        // Pregunta principal (conectada al inicio)
+        connections.push({id:uid('c'), from:startId, answerId:null, to:qId});
+        // Actualizar el start para tener conexión directa
+      }
+      lastQuestionId = qId;
+      lastQuestionNode = qNode;
+    }
+    else if(upper.startsWith('RESULTADO:')){
+      const text = line.substring(10).trim();
+      const rId = uid('r');
+      const x = 80 + (indent * 60) + (tempNodes.size * 260);
+      const y = 100 + tempNodes.size * 150;
+      const rNode = {id:rId, type:'result', text, x, y, answers:[]};
+      nodes.push(rNode);
+      tempNodes.set(rId, rNode);
+    }
+    else if(upper.startsWith('→') || line.startsWith('→')){
+      // Es una flecha: "→ opción: RESULTADO: texto" o "→ opción: PREGUNTA: ..."
+      const rest = line.substring(1).trim();
+      const colonIdx = rest.indexOf(':');
+      if(colonIdx === -1) continue;
+      const optionText = rest.substring(0, colonIdx).trim();
+      const targetPart = rest.substring(colonIdx + 1).trim();
+      const targetUpper = targetPart.toUpperCase();
+
+      if(!lastQuestionNode){
+        throw new Error(`Línea ${i+1}: Flecha sin pregunta previa`);
+      }
+
+      // Buscar la respuesta en lastQuestionNode
+      const answer = (lastQuestionNode.answers||[]).find(a => a.text === optionText);
+      if(!answer) continue;
+
+      if(targetUpper.startsWith('RESULTADO:')){
+        const rText = targetPart.substring(10).trim();
+        const rId = uid('r');
+        const x = 80 + (indent * 60) + (tempNodes.size * 260);
+        const y = 100 + tempNodes.size * 150;
+        const rNode = {id:rId, type:'result', text:rText, x, y, answers:[]};
+        nodes.push(rNode);
+        tempNodes.set(rId, rNode);
+        answer.to = rId;
+        connections.push({id:uid('c'), from:lastQuestionNode.id, answerId:answer.id, to:rId});
+      }
+      else if(targetUpper.startsWith('PREGUNTA:')){
+        const qContent = targetPart.substring(9).trim();
+        const parts = qContent.split('|').map(s=>s.trim()).filter(s=>s);
+        if(parts.length < 2) continue;
+        const qText = parts[0];
+        const qOptions = parts.slice(1);
+        const qId = uid('q');
+        const qAnswers = qOptions.map((opt, idx) => ({
+          id: uid('a'),
+          text: opt,
+          to: null
+        }));
+        const x = 80 + (indent * 60) + (tempNodes.size * 260);
+        const y = 100 + tempNodes.size * 150;
+        const qNode = {
+          id: qId, type: 'question', text: qText,
+          x, y, answers: qAnswers
+        };
+        nodes.push(qNode);
+        tempNodes.set(qId, qNode);
+        answer.to = qId;
+        connections.push({id:uid('c'), from:lastQuestionNode.id, answerId:answer.id, to:qId});
+        lastQuestionNode = qNode;
+        lastQuestionId = qId;
+      }
+    }
+  }
+
+  return {
+    tree: { nodes, connections },
+    startConnected: connections.some(c => c.from === startId && c.answerId === null)
+  };
+}
+
+$('#btnGenerateTree').onclick = ()=>{
+  const code = $('#scratchEditor').value.trim();
+  if(!code){ toast('El código está vacío','error'); return; }
+  try {
+    const result = codeToTree(code);
+    state.tree = result.tree;
+    state.selected = {node:null, edge:null};
+    snapshot();
+    renderAll();
+    // Cambiar a pestaña del árbol
+    document.querySelector('.tab[data-tab="tree"]').click();
+    toast('Árbol generado desde código','ok');
+  } catch(err){
+    toast('Error: ' + err.message, 'error');
+  }
+};
+
+$('#btnLoadFromTree').onclick = ()=>{
+  const code = treeToCode(state.tree);
+  $('#scratchEditor').value = code;
+  toast('Código cargado desde el árbol','ok');
+};
+
+$('#btnClearCode').onclick = ()=>{
+  if(confirm('¿Limpiar el código?')){
+    $('#scratchEditor').value = '';
+  }
+};
+
+/* =====================================================================
    TEST MODE
    ===================================================================== */
 function startTest(){
   const start = state.tree.nodes.find(n=>n.type==='start');
   if(!start){
-    $('#testChat').innerHTML='<div class="empty"><span class="empty-emoji">🌱</span>Agrega un nodo inicial.</div>';
+    $('#testChat').innerHTML='<div class="empty">Agrega un nodo inicio</div>';
     return;
   }
   const first = state.tree.connections.find(c=>c.from===start.id);
@@ -1113,7 +1490,7 @@ function renderTest(){
   s.history.forEach(h=>{
     const q = document.createElement('div');
     q.className='chat-msg chat-bot';
-    q.innerHTML = `<b>🤖</b> ${escapeHtml(h.q)}`;
+    q.innerHTML = `<b>BOT</b> ${escapeHtml(h.q)}`;
     chat.appendChild(q);
     const u = document.createElement('div');
     u.className='chat-msg chat-user';
@@ -1124,14 +1501,14 @@ function renderTest(){
   if(s.done){
     const res = document.createElement('div');
     res.className='result-card';
-    res.innerHTML = `🎉 ${escapeHtml(s.result)} 🎉`;
+    res.innerHTML = s.result;
     chat.appendChild(res);
 
     const rb = document.createElement('button');
     rb.className='btn btn-primary';
     rb.style.display='block';
     rb.style.margin='20px auto';
-    rb.textContent='↺ Reiniciar conversación';
+    rb.textContent='Reiniciar conversación';
     rb.onclick = startTest;
     chat.appendChild(rb);
     return;
@@ -1141,13 +1518,13 @@ function renderTest(){
   if(!node){
     const warn = document.createElement('div');
     warn.className='chat-msg chat-bot';
-    warn.innerHTML = '<b>⚠</b> El nodo inicial no está conectado. Vuelve al editor y conecta el inicio.';
+    warn.innerHTML = '<b>ERROR</b> El nodo inicio no está conectado';
     chat.appendChild(warn);
     const rb = document.createElement('button');
     rb.className='btn btn-primary';
     rb.style.margin='20px auto';
     rb.style.display='block';
-    rb.textContent='↺ Reiniciar';
+    rb.textContent='Reiniciar';
     rb.onclick = startTest;
     chat.appendChild(rb);
     return;
@@ -1162,14 +1539,14 @@ function renderTest(){
 
   const q = document.createElement('div');
   q.className='chat-msg chat-bot';
-  q.innerHTML = `<b>🤖</b> ${escapeHtml(node.text)}`;
+  q.innerHTML = `<b>BOT</b> ${escapeHtml(node.text)}`;
   chat.appendChild(q);
 
   const answers = node.answers || [];
   if(answers.length === 0){
     const warn = document.createElement('div');
     warn.className='chat-msg chat-bot';
-    warn.innerHTML = '<b>⚠</b> Esta pregunta no tiene respuestas configuradas.';
+    warn.innerHTML = '<b>ERROR</b> Esta pregunta no tiene respuestas configuradas';
     chat.appendChild(warn);
   } else {
     const opts = document.createElement('div');
@@ -1183,7 +1560,7 @@ function renderTest(){
         btn.style.opacity = .4;
         btn.style.borderStyle = 'dashed';
         btn.title = 'Sin conectar';
-        btn.onclick = ()=> toast('Esa respuesta no está conectada 🔗','error');
+        btn.onclick = ()=> toast('Esa respuesta no está conectada','error');
       } else {
         btn.onclick = ()=>{
           s.history.push({q:node.text, a:a.text});
@@ -1199,7 +1576,7 @@ function renderTest(){
   const rb = document.createElement('button');
   rb.className='btn btn-soft';
   rb.style.marginTop='20px';
-  rb.textContent='↺ Reiniciar';
+  rb.textContent='Reiniciar';
   rb.onclick = startTest;
   chat.appendChild(rb);
 }
@@ -1211,18 +1588,18 @@ function validate(){
   const errs=[];
   const nodes = state.tree.nodes;
   const starts = nodes.filter(n=>n.type==='start');
-  if(starts.length===0) errs.push('No existe un nodo inicial.');
-  if(starts.length>1) errs.push('Hay más de un nodo inicial.');
+  if(starts.length===0) errs.push('No existe un nodo inicio');
+  if(starts.length>1) errs.push('Hay más de un nodo inicio');
 
   nodes.forEach(n=>{
     if(n.type==='question'||n.type==='condition'){
-      if(!n.answers || n.answers.length<2) errs.push(`"${truncate(n.text,30)}" debe tener al menos 2 respuestas.`);
+      if(!n.answers || n.answers.length<2) errs.push(`"${truncate(n.text,30)}" debe tener al menos 2 respuestas`);
       (n.answers||[]).forEach(a=>{
         if(!state.tree.connections.find(c=>c.from===n.id && c.answerId===a.id))
-          errs.push(`La respuesta "${a.text}" de "${truncate(n.text,25)}" no está conectada.`);
+          errs.push(`La respuesta "${a.text}" de "${truncate(n.text,25)}" no está conectada`);
       });
     }
-    if(n.type==='result' && !(n.text||'').trim()) errs.push('Hay un resultado sin contenido.');
+    if(n.type==='result' && !(n.text||'').trim()) errs.push('Hay un resultado sin contenido');
   });
 
   const start = starts[0];
@@ -1236,7 +1613,7 @@ function validate(){
       state.tree.connections.filter(c=>c.from===id).forEach(c=>q.push(c.to));
     }
     nodes.forEach(n=>{
-      if(!reach.has(n.id)) errs.push(`El nodo "${truncate(n.text,25)}" está desconectado.`);
+      if(!reach.has(n.id)) errs.push(`El nodo "${truncate(n.text,25)}" está desconectado`);
     });
   }
 
@@ -1250,15 +1627,15 @@ function validate(){
     color[id]=2;
   }
   if(start) dfs(start.id);
-  if(cyc) errs.push('Se detectó un ciclo infinito.');
+  if(cyc) errs.push('Se detectó un ciclo infinito');
 
   const box = $('#validationList');
   box.style.display='block';
   if(errs.length===0){
-    box.innerHTML = '<strong style="color:#059669">✅ ¡Todo correcto! Tu árbol está listo.</strong>';
-    toast('¡Validación exitosa! 🎉','ok');
+    box.innerHTML = '<strong style="color:var(--neon-green)">Todo correcto. Tu árbol está listo.</strong>';
+    toast('Validación exitosa','ok');
   } else {
-    box.innerHTML = `<strong style="color:#DC2626">Se encontraron ${errs.length} problema(s):</strong><br>` +
+    box.innerHTML = `<strong style="color:var(--neon-red)">Se encontraron ${errs.length} problema(s):</strong><br>` +
       errs.map(e=>'• '+escapeHtml(e)).join('<br>');
     toast(errs[0],'error');
   }
@@ -1303,19 +1680,18 @@ function renderHome(){
   const list = loadProjects().sort((a,b)=>b.modified-a.modified);
   const grid = $('#projectsGrid');
   if(list.length===0){
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="empty-emoji">🌱</span>Aún no tienes proyectos. ¡Crea el primero y empieza la aventura!</div>';
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Aún no tienes proyectos. Crea el primero</div>';
     return;
   }
-  const emojis = ['🎬','🎮','🚀','🎨','🎯','🌟','🎪','🎭','🌈','⚡'];
   grid.innerHTML = list.map((p,i)=>`
     <div class="proj-card">
-      <h3><span class="proj-emoji">${emojis[i % emojis.length]}</span> ${escapeHtml(p.name)}</h3>
-      <small>📅 Modificado: ${new Date(p.modified).toLocaleString('es')}</small>
-      <small>🌳 ${p.tree.nodes.length} nodos • 🔗 ${p.tree.connections.length} conexiones</small>
+      <h3>${escapeHtml(p.name)}</h3>
+      <small>Modificado: ${new Date(p.modified).toLocaleString('es')}</small>
+      <small>${p.tree.nodes.length} nodos · ${p.tree.connections.length} conexiones</small>
       <div class="proj-actions">
-        <button class="btn btn-soft" data-open="${p.id}">✏ Abrir</button>
-        <button class="btn btn-ghost" data-dup="${p.id}">⧉ Duplicar</button>
-        <button class="btn btn-danger" data-del="${p.id}">🗑</button>
+        <button class="btn btn-soft" data-open="${p.id}">Abrir</button>
+        <button class="btn btn-ghost" data-dup="${p.id}">Duplicar</button>
+        <button class="btn btn-danger" data-del="${p.id}">×</button>
       </div>
     </div>`).join('');
   grid.querySelectorAll('[data-open]').forEach(b=> b.onclick=()=> openProject(b.dataset.open));
@@ -1333,7 +1709,7 @@ function openProject(id){
   state.tree = JSON.parse(JSON.stringify(p.tree));
   state.history=[]; state.historyIdx=-1; snapshot();
   $('#projectName').value = p.name;
-  setSaveStatus('Guardado ✔', true);
+  setSaveStatus('Guardado', true);
   enterEditor();
 }
 function duplicateProject(id){
@@ -1388,8 +1764,8 @@ $('#importInput').addEventListener('change', e=>{
       state.history=[]; state.historyIdx=-1; snapshot();
       $('#projectName').value = state.name;
       enterEditor();
-      toast('¡Proyecto importado! 📥','ok');
-    }catch(err){ toast('Archivo inválido 🚫','error'); }
+      toast('Proyecto importado','ok');
+    }catch(err){ toast('Archivo inválido','error'); }
   };
   r.readAsText(f);
 });
@@ -1444,13 +1820,19 @@ function exportSvgToImage(sel, format, name){
   const w = Math.max(100, bb.width+pad*2), h = Math.max(100, bb.height+pad*2);
   clone.setAttribute('width', w); clone.setAttribute('height', h);
   clone.setAttribute('viewBox', `${bb.x-pad} ${bb.y-pad} ${w} ${h}`);
+  // Fondo oscuro
+  const bg = document.createElementNS(SVG_NS_STR,'rect');
+  bg.setAttribute('x',bb.x-pad); bg.setAttribute('y',bb.y-pad);
+  bg.setAttribute('width',w); bg.setAttribute('height',h);
+  bg.setAttribute('fill','#0a0a1a');
+  clone.insertBefore(bg, clone.firstChild);
   const data = new XMLSerializer().serializeToString(clone);
   const img = new Image();
   img.onload = ()=>{
     const canvas = document.createElement('canvas');
     canvas.width = w*2; canvas.height = h*2;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#FEF6FF'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#0a0a1a'; ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(img, 0,0, canvas.width, canvas.height);
     if(format==='png'){
       canvas.toBlob(bl=>{
@@ -1499,7 +1881,7 @@ function scratchToText(){
 }
 
 /* =====================================================================
-   EXPORT .sb3 — CON LÓGICA CORREGIDA
+   EXPORT .sb3
    ===================================================================== */
 function exportSb3(){
   if(typeof JSZip==='undefined'){ toast('JSZip no cargado','error'); return; }
@@ -1754,7 +2136,7 @@ function exportSb3(){
     a.href = URL.createObjectURL(blob);
     a.download = state.name + '.sb3';
     a.click();
-    toast('¡Proyecto Scratch generado! 🐱','ok');
+    toast('Proyecto Scratch generado','ok');
   }).catch(err => {
     toast('Error generando .sb3: ' + err.message,'error');
   });
